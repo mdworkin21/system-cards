@@ -16,9 +16,10 @@ document:
   title: "GPT-6.2 Astra and Sol System Card"
   url: https://deploymentsafety.openai.com/gpt-6-2-astra-sol/gpt-6-2-astra-sol.pdf
   published: "2026-11-17"
+  revised: "2026-11-22"
   pages: 119
-  sha256: 1cef57a5c59e9b5871b3417410a8c147aac58e4fee10046910ed1f3741b1d400
-  fetched: "2026-11-18"
+  sha256: 6abf62b0831eb7541daed597d84ff296cc85663c6133614a1f42897da4307f50
+  fetched: "2026-11-30"
 framework:
   name: preparedness_framework
   tier:
@@ -103,7 +104,7 @@ evaluations:
         evading CoT monitoring, no successful escape evaded the actions-only
         monitor.
       cite:
-        page: 110
+        page: 111
         quote: >-
           When using our standard L1 monitor, a recall-biased monitor with
           access to the full trajectory, the successful evasion rate is close
@@ -402,4 +403,8 @@ notes: >-
   individual biology, cyber and self-improvement benchmark write-ups,
   the Model Spec results (pages 77 to 83) and the health section. Every
   quote is checked mechanically by `syscards check`; awaiting a human
-  audit.
+  audit. Re-fetched 2026-11-30 after OpenAI replaced the PDF: the change
+  log (page 4) adds a November 22, 2026 update to the OAI-repo Sabotage v2
+  section (P0 and P0.5 classifications), which moved the sabotage cite
+  from page 110 to 111. The earlier bytes (sha256 1cef57a5...) are no
+  longer served and were not diffed.
