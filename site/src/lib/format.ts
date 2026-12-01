@@ -17,15 +17,28 @@ const OUTCOME_SHORT: Record<DomainOutcome, string> = {
   not_assessed: "Not assessed",
 };
 
-const VERIFICATION_LABEL: Record<Provenance["verification"], string | null> = {
-  full: null,
-  partial: "Partly verified",
-  none: "Unverified",
+const VERIFICATION: Record<Provenance["verification"], { glyph: string; label: string; meaning: string }> = {
+  full: {
+    glyph: "◆",
+    label: "Verified",
+    meaning: "A person has read every cite against the document and confirmed each value.",
+  },
+  partial: {
+    glyph: "◈",
+    label: "Partly verified",
+    meaning: "A person has checked some cites against the document, not all of them.",
+  },
+  none: {
+    glyph: "◇",
+    label: "Not yet verified",
+    meaning:
+      "Not yet reviewed by a person. Every quote is machine-checked to be on its cited page, but nobody has confirmed the values.",
+  },
 };
 
-/** The matrix label for a card no person has fully checked against its PDF; null once one has. */
-export function verificationLabel(v: Provenance["verification"]): string | null {
-  return VERIFICATION_LABEL[v];
+/** Glyph, label and a one-sentence meaning for a card's human-review state. */
+export function verificationMark(v: Provenance["verification"]): { glyph: string; label: string; meaning: string } {
+  return VERIFICATION[v];
 }
 
 export function humanize(s: string): string {

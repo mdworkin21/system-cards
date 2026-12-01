@@ -1,7 +1,8 @@
 import { Link } from "react-router";
 import { modelNames, type CellKind } from "@/lib/columns";
 import { factAt, groupCount, groupPaths, type AnyFact } from "@/lib/facts";
-import { cardHref, humanize, pdfPageUrl, verificationLabel } from "@/lib/format";
+import { cardHref, humanize, pdfPageUrl, verificationMark } from "@/lib/format";
+import { cn } from "@/lib/utils";
 import type { CardRecord, Dataset, DomainAssessment } from "@/types.generated";
 import { CiteDetails, CitePopover } from "./CitePopover";
 import { OutcomeMeter } from "./OutcomeMeter";
@@ -16,7 +17,13 @@ interface Props {
 export function MatrixCell({ card, cell, ds }: Props) {
   switch (cell.kind) {
     case "model":
-      return <ModelCell card={card} />;
+      return (
+        <Link className="font-medium text-foreground underline-offset-4 hover:underline" to={cardHref(card.id)}>
+          {modelNames(card)}
+        </Link>
+      );
+    case "verification":
+      return <VerificationCell card={card} />;
     case "tier":
       return <TierCell card={card} ds={ds} />;
     case "domain":
@@ -32,19 +39,23 @@ export function MatrixCell({ card, cell, ds }: Props) {
   }
 }
 
-function ModelCell({ card }: { card: CardRecord }) {
-  const unverified = verificationLabel(card.provenance.verification);
+/** The review state as a dot; hover, focus or tap explains what it means. */
+function VerificationCell({ card }: { card: CardRecord }) {
+  const { verification, verified_by } = card.provenance;
+  const { glyph, label, meaning } = verificationMark(verification);
   return (
-    <>
-      <Link className="font-medium text-foreground underline-offset-4 hover:underline" to={cardHref(card.id)}>
-        {modelNames(card)}
-      </Link>
-      {unverified && (
-        <span className="label-caps ml-2" title="Quotes are machine-checked; no person has read every cite yet">
-          {unverified}
+    <CitePopover
+      trigger={
+        <span className={cn("text-xs", verification === "full" ? "text-status-reported" : "text-muted-foreground")}>
+          <span aria-hidden="true">{glyph}</span>
+          <span className="sr-only">{label}</span>
         </span>
-      )}
-    </>
+      }
+    >
+      <p className="font-medium">{label}</p>
+      <p className="text-xs leading-relaxed text-muted-foreground">{meaning}</p>
+      {verified_by && <p className="text-xs text-muted-foreground">Reviewed by {verified_by}.</p>}
+    </CitePopover>
   );
 }
 
