@@ -16,11 +16,12 @@ not fetched), `listed` (on the lab's index, document not located).
 | # | Document | Lab | Published | Status | Notes |
 |---|---|---|---|---|---|
 | 1 | Claude Opus 5.5 System Card | Anthropic | 2026-09-22 | verified | `anthropic/claude-opus-5.5/2026-09` |
-| 2 | GPT-6 Astra System Card | OpenAI | 2026-09-03 (updated 09-09) | listed | deploymentsafety.openai.com/gpt-6-astra; PDF path to confirm |
-| 3 | Gemini 4 Argon Model Card | Google DeepMind | to confirm (Sept 30 or Oct 13, sources disagree) | url | storage.googleapis.com/deepmind-media/Model-Cards/Gemini-4-Argon-Model-Card.pdf. Open question: the card page announces a separate Safety & Security Report; the schema takes one `document` per card, so decide which one is the record (or two records) |
+| 2 | GPT-6 Astra System Card | OpenAI | 2026-09-03 (revised to 10-30) | extracted | `openai/gpt-6-astra/2026-09`; 176 pp, sha256 `003c5fbc…`; covers GPT-6 Sol and Luna in Appendix A |
+| 3 | Gemini 4 Argon Model Card | Google DeepMind | 2026-10 (as printed) | extracted | `google-deepmind/gemini-4-argon/2026-10`. The model card is the record; the separate Safety & Security Report is not extracted |
 | 4 | Claude Sonnet 5.5 System Card | Anthropic | 2026-09-28 | cached | 148 pp, sha256 `89cfd6a6…` |
 | 5 | Claude Haiku 5.5 System Card | Anthropic | 2026-10-07 | cached | 144 pp, sha256 `d5dbaab6…` |
-| 6 | Addendum to GPT-6 Astra: GPT-6.1 Sol; GPT-6.1 Terra | OpenAI | 2026-09-29; 2026-10-26 | listed | `kind: addendum`; only after #2 |
+| 6 | Addendum to GPT-6 Astra: GPT-6.1 Sol; GPT-6.1 Terra | OpenAI | 2026-09-29; 2026-10-26 | listed | `kind: addendum`; #2 is now extracted |
+| 7 | GPT-6.2 Astra and Sol System Card | OpenAI | 2026-11-17 (revised 11-22) | extracted | `openai/gpt-6.2-astra-sol/2026-11` |
 
 ## 2. Specialized models (optional)
 
