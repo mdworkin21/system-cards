@@ -3,10 +3,12 @@
 What frontier model system cards actually say about safety, compared side
 by side and cited to the page.
 
+**Live site:** <https://mdworkin21.github.io/system-cards/>
+
 **Status: Phase 1 built.** The data layer works end to end: a schema, a
 checker that proves every quote is on its cited page, a deterministic
 build, and three extracted cards (Gemini 3.1 Pro, GPT-5.2, Claude Fable
-5.1 & Mythos 5.1) plus one stub. No site yet; that is Phase 2. The plan
+5.1 & Mythos 5.1) plus one stub. The plan
 is in [docs/plan.md](docs/plan.md). To add a card, read
 [docs/adding-a-card.md](docs/adding-a-card.md).
 
