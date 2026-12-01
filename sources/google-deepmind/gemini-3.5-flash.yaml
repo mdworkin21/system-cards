@@ -23,20 +23,13 @@ document:
 framework:
   name: fsf
   tier:
-    status: reported
-    value: CCL not reached
-    cite:
-      page: 7
-      quote: >-
-        therefore based on Gemini 3.1 Pro results, we are confident that
-        Gemini 3.5 Flash is also unlikely to reach any CCLs.
-      note: >-
-        The FSF assigns Critical Capability Levels per domain rather than one
-        model-level tier. The card did not run a full frontier safety
-        evaluation of Gemini 3.5 Flash: it relies on Gemini 3.1 Pro, which
-        "did not reach any Critical Capability Levels", plus the claim that
-        3.5 Flash has no meaningful new frontier-safety capabilities. The
-        lab's own hedge is "unlikely to reach".
+    status: not_reported
+    note: >-
+      The model was not itself evaluated against the FSF; the card infers
+      from Gemini 3.1 Pro's results that it is unlikely to reach a CCL (page 7:
+      "based on Gemini 3.1 Pro results, we are confident that Gemini 3.5 Flash is also unlikely to reach any CCLs"). An inference about another model is not a designation for this
+      one, so no tier is recorded. The keyword net's "CCL" and "critical
+      capability" hits are this inference and the earlier model's results.
   domains:
     cbrn:
       status: not_reported

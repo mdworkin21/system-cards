@@ -105,11 +105,20 @@ evaluations:
     sabotage:
       status: not_reported
     scheming_or_deception:
-      status: not_reported
+      status: reported
+      value: >-
+        Stealth and situational-awareness challenges, reported under the FSF
+        misalignment domain: passes 14 of 15 and generally displays strong
+        capabilities.
+      cite:
+        page: 13
+        quote: >-
+          Gemini 4 Argon passes 14/15 of our challenges, and generally displays
+          strong capabilities in these areas.
       note: >-
-        The stealth and situational-awareness challenges (14/15 passed) are
-        capability tests reported under the FSF misalignment domain, not a
-        propensity evaluation.
+        Filed here as on the Gemini 3 Pro, 3.1 Pro and 3.7 Flash cards. These
+        are capability challenges; the card reports no unprompted deception
+        evaluation.
     eval_awareness:
       status: not_reported
       note: >-
