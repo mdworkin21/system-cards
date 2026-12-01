@@ -5,6 +5,7 @@ import { humanize, outcomeLevel } from "./format";
 
 export type CellKind =
   | { kind: "model" }
+  | { kind: "verification" }
   | { kind: "tier" }
   | { kind: "domain"; path: string }
   | { kind: "thirdParty" }
@@ -36,6 +37,8 @@ function capitalize(s: string): string {
 export function modelNames(card: CardRecord): string {
   return card.models.map((m) => m.name).join(" & ");
 }
+
+const VERIFICATION_RANK = { none: 0, partial: 1, full: 2 } as const;
 
 type Column = ColumnDef<CardRecord, string | number | undefined>;
 
@@ -79,6 +82,13 @@ export function matrixColumns(ds: Dataset): Column[] {
       accessorFn: modelNames,
       sortingFn: "text",
       filterFn: (row, _id, q: string) => modelNames(row.original).toLowerCase().includes(q.toLowerCase()),
+    },
+    {
+      id: "verification",
+      header: "Verified",
+      meta: { cell: { kind: "verification" } },
+      accessorFn: (card) => VERIFICATION_RANK[card.provenance.verification],
+      sortingFn: "basic",
     },
     {
       id: "tier",

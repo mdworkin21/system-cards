@@ -1,5 +1,4 @@
 import { render } from "@testing-library/react";
-import { MemoryRouter } from "react-router";
 import { expect, it } from "vitest";
 import { makeCard, makeDataset, quote } from "../test/fixtures";
 import { MatrixCell } from "./MatrixCell";
@@ -13,13 +12,12 @@ it("shows a reported tier with no rung as the raw term alone", () => {
   expect(container.textContent).toBe("CB-1");
 });
 
-it("marks a card no person has verified and leaves a fully verified one unmarked", () => {
+it("shows each review state in the verification cell, readable without the glyph", () => {
   const ds = makeDataset([]);
   const text = (verification: "full" | "partial" | "none") =>
-    render(<MatrixCell card={makeCard({ verification })} cell={{ kind: "model" }} ds={ds} />, {
-      wrapper: MemoryRouter,
-    }).container.textContent;
-  expect(text("none")).toBe("Model XUnverified");
-  expect(text("partial")).toBe("Model XPartly verified");
-  expect(text("full")).toBe("Model X");
+    render(<MatrixCell card={makeCard({ verification })} cell={{ kind: "verification" }} ds={ds} />).container
+      .textContent;
+  expect(text("none")).toBe("○Not yet verified");
+  expect(text("partial")).toBe("◐Partly verified");
+  expect(text("full")).toBe("●Verified");
 });

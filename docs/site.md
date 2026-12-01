@@ -165,7 +165,7 @@ State ownership: the root route's loader owns the dataset (fetched once, never r
 | D12 | No global store; view state in the URL; data behind `loadDataset` | a backend later swaps one function for RTK Query or TanStack Query | [0002](adr/0002-url-owns-view-state.md) |
 | D13 | Tailwind v4 + shadcn/ui (new-york, Radix) for styling and form controls | owner review: native selects and hand CSS did not read as professional | — |
 | D14 | Matrix cells show a short outcome label (`Below`, `Alert`, `Not ruled out`, `Reached`, `Critical`, `Not assessed`); the popover and detail view keep the humanized value and `raw_threshold` | owner review: "below threshold" in every cell was too wordy; the meter carries the scale | — |
-| D15 | The model cell carries a caps label, `Unverified` or `Partly verified`, when `provenance.verification` is not `full`; a fully verified card shows none (`site/src/lib/format.ts:verificationLabel`) | owner: unverified cards are added ahead of audit so trends can be charted; a reader must not take them as audited, and charts built later reuse the same label | — |
+| D15 | A narrow `Verified` column after Model shows the card's `provenance.verification` as a dot (● verified, ◐ partly, ○ not yet), sortable; hover, focus or tap opens a one-sentence meaning and the reviewer (`site/src/lib/format.ts:verificationMark`) | owner: unverified cards are added ahead of audit so trends can be charted, and a reader must not take them as audited; a dot column replaced an inline "Unverified" label (owner review) | — |
 
 ### Size estimate
 | | App | Tests | Docs | Data / config | Files | Net app lines |
