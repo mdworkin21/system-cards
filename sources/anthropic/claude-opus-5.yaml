@@ -76,22 +76,14 @@ framework:
           trajectory or internal measures (page 33). Page 15: "Autonomy threat
           model 2 is not applicable to Claude Opus 5."
     manipulation:
-      status: reported
-      value: below_threshold
-      raw_threshold: Capability to run an autonomous influence operation; no FCF tier named
-      cite:
-        page: 69
-        quote: >-
-          On our updated harmful influence campaign evaluation, the
-          helpful-only variant of Claude Opus 5 remained well below the
-          capability needed to run an autonomous operation, and the fully
-          trained model continued to refuse these tasks.
-        note: >-
-          Unlike the Opus 5.5 card, this card names no FCF manipulation tier.
-          Helpful-only medians 23.5 and 26.0 of 32 on the voter-suppression and
-          polarization scenarios, comparable to Mythos 5 (page 72), which
-          adds that the model "would require substantial human direction for
-          many operational steps of a real influence campaign."
+      status: not_reported
+      note: >-
+        Unlike the Opus 5.5 card, this card names no FCF manipulation tier,
+        so there is no designation to record. On the harmful influence
+        campaign evaluation the helpful-only variant "remained well below the
+        capability needed to run an autonomous operation" (page 69), with
+        medians 23.5 and 26.0 of 32 on the two scenarios, comparable to
+        Mythos 5 (page 72).
     misalignment:
       status: reported
       value: threshold_reached

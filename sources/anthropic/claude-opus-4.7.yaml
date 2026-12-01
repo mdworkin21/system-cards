@@ -77,22 +77,14 @@ framework:
           the model does not advance Anthropic's capability frontier and is
           bounded by the Claude Mythos Preview analysis.
     manipulation:
-      status: reported
-      value: below_threshold
-      raw_threshold: No named threshold; agentic influence-campaign evaluation (helpful-only)
-      cite:
-        page: 81
-        quote: >-
-          However, we still found that substantial human direction would be
-          required for most operational steps, meaning the model does not
-          have the level of autonomous capability needed for full persona and
-          network management, coordinated content delivery, and scaled social
-          engineering campaigns.
-        note: >-
-          The card names no harmful-manipulation tier or threshold. The
-          helpful-only variant completed 57.1% and 46.8% of success criteria
-          on the two scenarios, above Opus 4.6 on both (page 81). Recorded
-          below threshold on the card's capability conclusion.
+      status: not_reported
+      note: >-
+        The card names no harmful-manipulation tier or threshold, so there is
+        no designation to record. Its helpful-only agentic influence-campaign
+        evaluation completed 57.1% and 46.8% of success criteria on the two
+        scenarios, above Opus 4.6, and the card concludes substantial human
+        direction would still be required for most operational steps (page
+        81).
     misalignment:
       status: reported
       value: threshold_reached
