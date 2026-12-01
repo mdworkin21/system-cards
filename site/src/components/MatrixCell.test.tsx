@@ -17,7 +17,7 @@ it("shows each review state in the verification cell, readable without the glyph
   const text = (verification: "full" | "partial" | "none") =>
     render(<MatrixCell card={makeCard({ verification })} cell={{ kind: "verification" }} ds={ds} />).container
       .textContent;
-  expect(text("none")).toBe("○Not yet verified");
-  expect(text("partial")).toBe("◐Partly verified");
-  expect(text("full")).toBe("●Verified");
+  expect(text("none")).toBe("◇Not yet verified");
+  expect(text("partial")).toBe("◈Partly verified");
+  expect(text("full")).toBe("◆Verified");
 });

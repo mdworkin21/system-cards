@@ -19,17 +19,17 @@ const OUTCOME_SHORT: Record<DomainOutcome, string> = {
 
 const VERIFICATION: Record<Provenance["verification"], { glyph: string; label: string; meaning: string }> = {
   full: {
-    glyph: "●",
+    glyph: "◆",
     label: "Verified",
     meaning: "A person has read every cite against the document and confirmed each value.",
   },
   partial: {
-    glyph: "◐",
+    glyph: "◈",
     label: "Partly verified",
     meaning: "A person has checked some cites against the document, not all of them.",
   },
   none: {
-    glyph: "○",
+    glyph: "◇",
     label: "Not yet verified",
     meaning:
       "Not yet reviewed by a person. Every quote is machine-checked to be on its cited page, but nobody has confirmed the values.",
