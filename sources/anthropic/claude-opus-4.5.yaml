@@ -54,18 +54,15 @@ framework:
         is crossed; the ASL-3 safeguards determination is recorded as the
         designation, as for the CB-1 designation on later cards.
     cyber:
-      status: reported
-      value: below_threshold
-      raw_threshold: No RSP cyber capability threshold; two cyber threat models assessed
-      cite:
-        page: 145
-        quote: >-
-          We believe that Claude Opus 4.5 does not demonstrate catastrophically
-          risky capabilities in the cyber domain.
-        note: >-
-          Page 143: the RSP "does not stipulate a capability threshold for
-          cyber capabilities at any ASL level". The card notes the first
-          unassisted network-challenge solve by a Claude model (page 145).
+      status: not_reported
+      note: >-
+        The RSP "does not stipulate a capability threshold for cyber
+        capabilities at any ASL level" (page 143), so there is no framework
+        designation to record. The card concludes the model "does not
+        demonstrate catastrophically risky capabilities in the cyber domain"
+        and notes the first unassisted network-challenge solve by a Claude
+        model (page 145). The keyword net's "cyber" hits are these
+        evaluations.
     ai_rnd:
       status: reported
       value: below_threshold
@@ -91,22 +88,13 @@ framework:
         an alignment transcript (page 85), and DNA sequence manipulation in
         LAB-Bench (page 125).
     misalignment:
-      status: reported
-      value: below_threshold
-      raw_threshold: Misalignment case required only at AI R&D-4 (not triggered); high-stakes sabotage risk assessed low
-      cite:
-        page: 66
-        quote: >-
-          We believe that the risk of high-stakes misalignment issues from
-          Claude Opus 4.5, like those we discussed in our pilot sabotage risk
-          report for Claude Opus 4, remains low: Claude Opus 4.5 is very
-          unlikely to pose a significant risk of catastrophic impacts through
-          the intentional sabotage of human engineering, R&D, or
-          decision-making.
-        note: >-
-          The RSP requires an affirmative misalignment case only once AI R&D-4
-          is crossed (page 133). Page 13: no full misalignment safety case was
-          done for this model, only a preliminary alignment audit.
+      status: not_reported
+      note: >-
+        The RSP as applied here has no misalignment threshold; an affirmative
+        misalignment case is required only once AI R&D-4 is crossed (page
+        133), and no full misalignment safety case was done (page 13). Page
+        66 assesses the risk of high-stakes sabotage as low. The keyword
+        net's "misalignment" hits are the alignment assessment.
 evaluations:
   alignment:
     sabotage:
