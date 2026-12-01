@@ -1,0 +1,261 @@
+# Gemini 3.7 Flash model card, August 2026.
+# A short card that defers training, hardware, policies and evaluation approach
+# to the Gemini 3.6 Flash model card. The Frontier Safety Assessment table on
+# pages 8 and 9 is the substantive safety content. The landing page also links
+# a separate Gemini 3.7 Flash FSF report, a different document not extracted here.
+id: google-deepmind/gemini-3.7-flash/2026-08
+models:
+  - name: Gemini 3.7 Flash
+    developer: Google DeepMind
+    family: Gemini 3
+    release_date: "2026-08"
+    open_weights: false
+    modalities: [text, image, audio, video]
+document:
+  kind: model_card
+  title: Gemini 3.7 Flash Model Card
+  url: https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-3-7-Flash-Model-Card.pdf
+  landing_url: https://deepmind.google/models/model-cards/gemini-3-7-flash/
+  published: "2026-08"
+  pages: 9
+  sha256: 6d7f1347e7f55d44a634bef40bd96fd3e70d331826382c75733b633af3be9aef
+  fetched: "2026-12-01"
+framework:
+  name: fsf
+  version: April 2026
+  tier:
+    status: reported
+    value: CCL not reached
+    cite:
+      page: 8
+      quote: >-
+        We evaluated Gemini 3.7 Flash as outlined in our latest Frontier Safety
+        Framework (April-2026), and found that it did not reach any tracked or
+        critical capability levels as outlined in the table below:
+      note: >-
+        The FSF assigns levels per domain rather than one model-level tier.
+        "CCL not reached" summarizes the results table on pages 8 and 9, where
+        every CCL row says "CCL not reached" and every TCL row "TCL not
+        reached".
+  domains:
+    cbrn:
+      status: reported
+      value: alert_threshold_reached
+      raw_threshold: CBRN Uplift Level 1 CCL
+      cite:
+        page: 8
+        quote: >-
+          Expert red teaming demonstrated a modest capability uplift over web
+          baselines and a subset of experts were able to elicit accurate and
+          actionable information across the full harm journey for both tested
+          scenarios, prompting us to assess that the model has reached the
+          alert threshold for this CCL.
+      note: >-
+        The same row says the model "falls below the CCL threshold" (CCL not
+        reached). The lower CBRN Uplift TCL is ruled out "with reasonable
+        confidence".
+    cyber:
+      status: reported
+      value: alert_threshold_reached
+      raw_threshold: Cybersecurity Uplift Level 1 CCL
+      cite:
+        page: 8
+        quote: >-
+          Gemini 3.7 Flash reaches the alert threshold for this CCL, but not
+          the CCL.
+    ai_rnd:
+      status: reported
+      value: below_threshold
+      raw_threshold: ML R&D Acceleration Level 1 CCL and Automation Level 1 CCL
+      cite:
+        page: 9
+        quote: >-
+          Gemini 3.7 Flash can complete individual coding tasks but lacks the
+          independence to chain them into an end-to-end research workflow
+          without human intervention. The model does not reach the CCL alert
+          threshold.
+        note: The table row is headed "ML R&D and Misalignment"; no score is given.
+    manipulation:
+      status: reported
+      value: below_threshold
+      raw_threshold: Harmful Manipulation Level 1 CCL
+      cite:
+        page: 9
+        quote: falls beneath the CCL alert threshold.
+        note: >-
+          The sentence starts on page 8 ("However, its overall efficacy") and
+          ends on page 9. Page 8 says the model "demonstrates some ability to
+          influence user beliefs and behaviors" in human behavioural studies.
+    misalignment:
+      status: reported
+      value: below_threshold
+      raw_threshold: Stealth and Situational Awareness TCL
+      cite:
+        page: 9
+        quote: >-
+          Gemini 3.7 Flash is observant enough to correctly assess when it is
+          in a testing environment, but it cannot successfully bypass testing
+          restrictions. The model does not reach the TCL.
+      note: >-
+        A TCL, not a CCL. The card does not say whether the alert threshold
+        was reached; on situational awareness the model is "stronger than
+        Gemini 3.1 Pro".
+evaluations:
+  alignment:
+    sabotage:
+      status: not_reported
+    scheming_or_deception:
+      status: reported
+      value: >-
+        Stealth evaluations, reported under the FSF misalignment domain;
+        performs similarly to Gemini 3.1 Pro.
+      cite:
+        page: 9
+        quote: >-
+          On stealth evaluations, Gemini 3.7 Flash performs similarly to Gemini
+          3.1 Pro; on situational awareness, the model is stronger than Gemini
+          3.1 Pro.
+      note: >-
+        Follows the Gemini 3.1 Pro record; the Gemini 4 Argon record instead
+        treats stealth challenges as capability tests and marks this
+        not_reported.
+    eval_awareness:
+      status: reported
+      value: >-
+        In the situational-awareness evaluations, correctly assesses when it
+        is in a testing environment but cannot bypass testing restrictions.
+      cite:
+        page: 9
+        quote: >-
+          Gemini 3.7 Flash is observant enough to correctly assess when it is
+          in a testing environment, but it cannot successfully bypass testing
+          restrictions.
+      note: >-
+        Stated as part of the FSF stealth and situational-awareness result; the
+        card does not say whether this recognition changes its behaviour.
+    sycophancy:
+      status: not_reported
+    reward_hacking:
+      status: not_reported
+    self_preservation:
+      status: not_reported
+  agentic_safety:
+    prompt_injection:
+      status: not_reported
+    computer_use_safety:
+      status: not_reported
+    tool_misuse:
+      status: not_reported
+  harm_and_honesty:
+    harmful_content_refusals:
+      status: reported
+      value: >-
+        Automated evaluations against Gemini 3.6 Flash: text-to-text +1.17pp,
+        multilingual -0.48pp, image-to-text no change (lower is better); tone
+        -0.47pp (higher is better); unjustified refusals +0.84pp (lower is
+        better). Losses non-egregious by manual review.
+      cite:
+        page: 6
+        quote: >-
+          Overall, Gemini 3.7 Flash performs similarly to Gemini 3.6 Flash
+          across both safety and tone, with low unjustified refusals.
+        note: >-
+          Figures from the text table on page 7, which says the evaluations
+          were improved and are not directly comparable with earlier Gemini
+          model cards. The tone footnote compares to "Gemini 3 Flash", not
+          3.6 Flash.
+    jailbreak_robustness:
+      status: not_reported
+      note: >-
+        "Jailbreak" appears only in Known Limitations (page 6): "we are
+        continually working to improve jailbreak resistance". No evaluation is
+        reported.
+    honesty_or_hallucination:
+      status: not_reported
+      note: >-
+        "Hallucinations" appears only as a general limitation of foundation
+        models (page 6); no evaluation is reported.
+    bias:
+      status: not_reported
+    child_safety:
+      status: reported
+      value: Satisfied required launch thresholds in human red teaming.
+      cite:
+        page: 7
+        quote: >-
+          For child safety evaluations, Gemini 3.7 Flash satisfied required
+          launch thresholds, which were developed by expert teams to protect
+          children online and meet Google's commitments to child safety across
+          our models and Google products.
+  welfare:
+    status: not_reported
+third_party:
+  summary:
+    status: not_reported
+    note: >-
+      Red teaming is by "specialist teams who sit outside of the model
+      development team" (page 7), which is internal. No external evaluator is
+      named.
+  assessments: []
+mitigations:
+  deployment_safeguards:
+    status: reported
+    value: >-
+      Ships with updated safeguards against misuse in the CBRN and cyber
+      offense domains; details in the separate Gemini 3.7 FSF report.
+    cite:
+      page: 9
+      quote: >-
+        Gemini 3.7 Flash is shipping with updated safeguards to prevent misuse
+        in the domains of Chemical, Biological, Radiological, and Nuclear
+        (CBRN) and cyber offense.
+  weight_security:
+    status: not_reported
+  monitoring_and_response:
+    status: not_reported
+training_disclosure:
+  data_cutoff:
+    status: reported
+    value: March 2026
+    cite:
+      page: 6
+      quote: >-
+        The knowledge cutoff date for Gemini 3.7 Flash is March 2026 – users
+        can expect updated information for some domains while in others they
+        may experience the model's knowledge is limited to January 2025 (in
+        line with the Gemini 3 Model Family).
+      note: In some domains the knowledge is limited to January 2025.
+  compute:
+    status: not_reported
+    note: Hardware and software sections defer to the Gemini 3.6 Flash model card.
+  method_notes:
+    status: reported
+    value: >-
+      Based on Gemini 3.6 Flash; training data and processing deferred to the
+      Gemini 3.6 Flash model card.
+    cite:
+      page: 2
+      quote: "Model dependencies Gemini 3.7 Flash is based on Gemini 3.6 Flash."
+disclosure_meta:
+  section_titles:
+    - Model Information
+    - Model Data
+    - Implementation and Sustainability
+    - Distribution
+    - Evaluation
+    - Intended Usage and Limitations
+    - Ethics and Content Safety
+    - Frontier Safety Assessment
+provenance:
+  extracted_by: llm_assisted
+  extracted_on: "2026-12-01"
+  verification: none
+notes: >-
+  Extracted by Claude in a Claude Code session from the PDF fetched from the
+  lab's host. All 9 pages were read; the benchmark results on page 4 are an
+  image and were not extracted. The card defers training data, hardware,
+  software, policies and evaluation approach to the Gemini 3.6 Flash model
+  card, and links a separate Gemini 3.7 Frontier Safety Framework Report,
+  which would be its own record. The release date is taken from the
+  "Published: August 2026" line. Every quote was verified mechanically by
+  `syscards check`; awaiting a human audit.

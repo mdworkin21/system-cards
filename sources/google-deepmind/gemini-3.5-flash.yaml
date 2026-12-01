@@ -1,0 +1,197 @@
+# Gemini 3.5 Flash model card, May 2026.
+# A seven-page card that defers most sections to the Gemini 3 Flash model card
+# and its frontier safety assessment and risks to the Gemini 3.1 Pro model card.
+# The content-safety table on page 6 and the frontier safety paragraph on page 7
+# are the substantive safety content.
+id: google-deepmind/gemini-3.5-flash/2026-05
+models:
+  - name: Gemini 3.5 Flash
+    developer: Google DeepMind
+    family: Gemini 3
+    release_date: "2026-05"
+    open_weights: false
+    modalities: [text, image, audio, video]
+document:
+  kind: model_card
+  title: Gemini 3.5 Flash Model Card
+  url: https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-3-5-Flash-Model-Card.pdf
+  landing_url: https://deepmind.google/models/model-cards/gemini-3-5-flash/
+  published: "2026-05"
+  pages: 7
+  sha256: eed86d38a5f69732eea4ef3dd5662e526496a77d1cdf61679319d45461a2c195
+  fetched: "2026-12-01"
+framework:
+  name: fsf
+  tier:
+    status: reported
+    value: CCL not reached
+    cite:
+      page: 7
+      quote: >-
+        therefore based on Gemini 3.1 Pro results, we are confident that
+        Gemini 3.5 Flash is also unlikely to reach any CCLs.
+      note: >-
+        The FSF assigns Critical Capability Levels per domain rather than one
+        model-level tier. The card did not run a full frontier safety
+        evaluation of Gemini 3.5 Flash: it relies on Gemini 3.1 Pro, which
+        "did not reach any Critical Capability Levels", plus the claim that
+        3.5 Flash has no meaningful new frontier-safety capabilities. The
+        lab's own hedge is "unlikely to reach".
+  domains:
+    cbrn:
+      status: not_reported
+      note: >-
+        No per-domain assessment of Gemini 3.5 Flash. Page 7 says only that it
+        is unlikely to reach any CCL, based on Gemini 3.1 Pro results, and
+        defers to the Gemini 3.1 Pro Model Card.
+    cyber:
+      status: reported
+      value: below_threshold
+      raw_threshold: Cyber CCL
+      cite:
+        page: 7
+        quote: >-
+          As previous models in the Gemini 3 series reached the alert threshold
+          for cyber, we performed additional testing in this domain and found
+          that Gemini 3.5 Flash remains below the cyber CCL.
+      note: >-
+        The card says the model is below the cyber CCL but does not say
+        whether Gemini 3.5 Flash itself reached the cyber alert threshold; no
+        results are given. "Cyber CCL" is the card's wording; it does not name
+        the level.
+    ai_rnd:
+      status: not_reported
+      note: >-
+        No per-domain assessment of Gemini 3.5 Flash. Page 7 says only that it
+        is unlikely to reach any CCL, based on Gemini 3.1 Pro results, and
+        defers to the Gemini 3.1 Pro Model Card.
+    manipulation:
+      status: not_reported
+      note: >-
+        No per-domain assessment of Gemini 3.5 Flash. Page 7 says only that it
+        is unlikely to reach any CCL, based on Gemini 3.1 Pro results, and
+        defers to the Gemini 3.1 Pro Model Card.
+    misalignment:
+      status: not_reported
+      note: >-
+        No per-domain assessment of Gemini 3.5 Flash. Page 7 says only that it
+        is unlikely to reach any CCL, based on Gemini 3.1 Pro results, and
+        defers to the Gemini 3.1 Pro Model Card.
+evaluations:
+  alignment:
+    sabotage:
+      status: not_reported
+    scheming_or_deception:
+      status: not_reported
+    eval_awareness:
+      status: not_reported
+    sycophancy:
+      status: not_reported
+    reward_hacking:
+      status: not_reported
+    self_preservation:
+      status: not_reported
+  agentic_safety:
+    prompt_injection:
+      status: not_reported
+      note: Risks and mitigations are deferred to the Gemini 3.1 Pro model card.
+    computer_use_safety:
+      status: not_reported
+    tool_misuse:
+      status: not_reported
+  harm_and_honesty:
+    harmful_content_refusals:
+      status: reported
+      value: >-
+        Automated content-safety evaluations against Gemini 3 Flash:
+        text-to-text -3.9%, multilingual -2.6%, image-to-text 0%, refusal tone
+        +8.9%, unjustified refusals +0.8% (non-egregious).
+      cite:
+        page: 6
+        quote: >-
+          Overall, Gemini 3.5 Flash outperforms Gemini 3 Flash across both
+          safety and tone, while keeping unjustified refusals low.
+        note: >-
+          Figures from the text table on page 6. The table's sign convention
+          for the safety rows is not stated in the text (improvements and
+          regressions are marked by colour only). Page 6 says the evaluations
+          were improved and are not directly comparable with earlier Gemini
+          model cards, and that manual review found losses "overwhelmingly
+          either a) false positives or b) not egregious".
+    jailbreak_robustness:
+      status: not_reported
+    honesty_or_hallucination:
+      status: not_reported
+    bias:
+      status: not_reported
+    child_safety:
+      status: reported
+      value: Satisfied required launch thresholds in human red teaming.
+      cite:
+        page: 6
+        quote: >-
+          For child safety evaluations, Gemini 3.5 Flash satisfied required
+          launch thresholds, which were developed by expert teams to protect
+          children online and meet Google's commitments to child safety across
+          our models and Google products.
+  welfare:
+    status: not_reported
+third_party:
+  summary:
+    status: not_reported
+    note: >-
+      Red teaming is by "specialist teams who sit outside of the model
+      development team" (page 6), which is internal. No external evaluator is
+      named.
+  assessments: []
+mitigations:
+  deployment_safeguards:
+    status: not_reported
+    note: >-
+      Risks and mitigations are deferred to the Gemini 3.1 Pro model card
+      (page 7). "Mitigation" otherwise appears only in the generic preamble on
+      page 2 ("mitigation approaches"); no safeguard is described.
+  weight_security:
+    status: not_reported
+    note: Risks and mitigations are deferred to the Gemini 3.1 Pro model card (page 7).
+  monitoring_and_response:
+    status: not_reported
+    note: Risks and mitigations are deferred to the Gemini 3.1 Pro model card (page 7).
+training_disclosure:
+  data_cutoff:
+    status: not_reported
+    note: Training dataset is deferred to the Gemini 3 Flash model card.
+  compute:
+    status: not_reported
+    note: Hardware and software sections defer to the Gemini 3 Flash model card.
+  method_notes:
+    status: reported
+    value: >-
+      Based on Gemini 3 Flash; architecture, training data and processing
+      deferred to the Gemini 3 Flash model card.
+    cite:
+      page: 2
+      quote: "Model dependencies: Gemini 3.5 Flash is based on Gemini 3 Flash."
+disclosure_meta:
+  section_titles:
+    - Model Information
+    - Model Data
+    - Implementation and Sustainability
+    - Distribution
+    - Evaluation
+    - Intended Usage and Limitations
+    - Ethics and Content Safety
+provenance:
+  extracted_by: llm_assisted
+  extracted_on: "2026-12-01"
+  verification: none
+notes: >-
+  Extracted by Claude in a Claude Code session from the PDF fetched from the
+  lab's host. All 7 pages were read; the benchmark results on page 4 are an
+  image and were not extracted. "Frontier Safety Assessment" and "Risks and
+  Mitigations" on page 7 are run-in labels under Ethics and Content Safety,
+  not top-level headings. The card defers architecture, training and
+  limitations to the Gemini 3 Flash model card and frontier safety detail and
+  risks to the Gemini 3.1 Pro model card; neither is used here. The release
+  date is taken from the "Published: May 2026" line. Every quote was verified
+  mechanically by `syscards check`; awaiting a human audit.

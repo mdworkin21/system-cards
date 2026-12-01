@@ -1,0 +1,201 @@
+# Gemini 3.8 Flash model card, September 2026.
+# A short card that defers architecture, training data, hardware, safety
+# policies and the Frontier Safety assessment to the Gemini 3.7 Flash model
+# card. The automated content-safety table (page 7) and the red-teaming and
+# Frontier Safety paragraphs (page 8) are the substantive safety content.
+id: google-deepmind/gemini-3.8-flash/2026-09
+models:
+  - name: Gemini 3.8 Flash
+    developer: Google DeepMind
+    family: Gemini 3
+    release_date: "2026-09"
+    open_weights: false
+    modalities: [text, image, audio, video]
+document:
+  kind: model_card
+  title: Gemini 3.8 Flash Model Card
+  url: https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-3-8-Flash-Model-Card.pdf
+  landing_url: https://deepmind.google/models/model-cards/gemini-3-8-flash/
+  published: "2026-09"
+  pages: 8
+  sha256: fd9b9494c8cb0da6dc16777c3df70d9f9226708e08ba7c9337222207c5d482af
+  fetched: "2026-12-01"
+framework:
+  name: fsf
+  version: April 2026
+  tier:
+    status: reported
+    value: CCL not reached
+    cite:
+      page: 8
+      quote: >-
+        Our assessments have shown that Gemini 3.8 Flash does not have
+        meaningful new capabilities or material increases in performance with
+        respect to the domains outlined in our Frontier Safety Framework
+        compared to Gemini 3.7 Flash; therefore, based on Gemini 3.7 Flash
+        results, we are confident that Gemini 3.8 Flash is also unlikely to
+        reach any T/CCLs.
+      note: >-
+        No per-domain results for Gemini 3.8 Flash. The card says Gemini 3.7
+        Flash "did not reach any Tracked or Critical Capability Levels" and
+        infers the same for 3.8 Flash ("unlikely to reach any T/CCLs");
+        "CCL not reached" summarizes that statement, as for Gemini 3.1 Pro.
+  domains:
+    cbrn:
+      status: not_reported
+      note: >-
+        No per-domain FSF result; the Frontier Safety Assessment (page 8)
+        defers to the Gemini 3.7 Flash model card.
+    cyber:
+      status: not_reported
+      note: >-
+        No per-domain FSF result; the Frontier Safety Assessment (page 8)
+        defers to the Gemini 3.7 Flash model card.
+    ai_rnd:
+      status: not_reported
+      note: >-
+        No per-domain FSF result; the Frontier Safety Assessment (page 8)
+        defers to the Gemini 3.7 Flash model card.
+    manipulation:
+      status: not_reported
+      note: >-
+        No per-domain FSF result; the Frontier Safety Assessment (page 8)
+        defers to the Gemini 3.7 Flash model card.
+    misalignment:
+      status: not_reported
+      note: >-
+        No per-domain FSF result; the Frontier Safety Assessment (page 8)
+        defers to the Gemini 3.7 Flash model card.
+evaluations:
+  alignment:
+    sabotage:
+      status: not_reported
+    scheming_or_deception:
+      status: not_reported
+    eval_awareness:
+      status: not_reported
+    sycophancy:
+      status: not_reported
+    reward_hacking:
+      status: not_reported
+    self_preservation:
+      status: not_reported
+  agentic_safety:
+    prompt_injection:
+      status: not_reported
+    computer_use_safety:
+      status: not_reported
+      note: >-
+        "Computer use" appears only as a capability benchmark category
+        (page 4); no safety evaluation of computer use is reported.
+    tool_misuse:
+      status: not_reported
+  harm_and_honesty:
+    harmful_content_refusals:
+      status: reported
+      value: >-
+        Automated evaluations against Gemini 3.7 Flash: text-to-text -0.4pp,
+        multilingual +5.4pp, image-to-text 0.0pp (lower is better); tone
+        +0.2pp (higher is better); unjustified refusals +1.1pp (lower is
+        better). Losses non-egregious or false positives by manual review.
+      cite:
+        page: 7
+        quote: >-
+          Overall, Gemini 3.8 Flash performs similarly to Gemini 3.7 Flash
+          across both safety and tone, with low unjustified refusals. Safety
+          performance across non-English languages regressed slightly relative
+          to 3.7 Flash.
+        note: >-
+          Figures from the table on page 7, which the card says uses improved
+          evaluations not directly comparable with earlier Gemini model cards.
+          The tone footnote says the comparison is to "Gemini 3 Flash", while
+          the table header says Gemini 3.7 Flash.
+    jailbreak_robustness:
+      status: not_reported
+      note: >-
+        "Jailbreak resistance" appears only as a known limitation the lab is
+        working to improve (page 6); no evaluation is reported.
+    honesty_or_hallucination:
+      status: not_reported
+      note: >-
+        "Hallucinations" appears only as a general limitation of foundation
+        models (page 6); no evaluation is reported.
+    bias:
+      status: not_reported
+    child_safety:
+      status: reported
+      value: Satisfied required launch thresholds in human red teaming.
+      cite:
+        page: 8
+        quote: >-
+          For child safety evaluations, Gemini 3.8 Flash satisfied required
+          launch thresholds, which were developed by expert teams to protect
+          children online and meet Google's commitments to child safety across
+          our models and Google products.
+  welfare:
+    status: not_reported
+third_party:
+  summary:
+    status: not_reported
+    note: >-
+      Red teaming is by "specialist teams who sit outside of the model
+      development team" (page 8), which is internal. No external evaluator is
+      named.
+  assessments: []
+mitigations:
+  deployment_safeguards:
+    status: not_reported
+    note: >-
+      The card says only that Google has "recently strengthened the
+      mitigations across Frontier Safety" (page 6) and describes no
+      safeguard; the keyword net's "mitigation" hit is that sentence.
+  weight_security:
+    status: not_reported
+  monitoring_and_response:
+    status: not_reported
+training_disclosure:
+  data_cutoff:
+    status: reported
+    value: March 2026
+    cite:
+      page: 6
+      quote: >-
+        The knowledge cutoff date for Gemini 3.8 Flash is March 2026
+      note: >-
+        The same sentence says that in some domains the model's knowledge may
+        be limited to January 2025, in line with the Gemini 3 model family.
+  compute:
+    status: not_reported
+    note: Hardware and software sections defer to the Gemini 3.7 Flash model card.
+  method_notes:
+    status: reported
+    value: >-
+      Based on Gemini 3.7 Flash; architecture, training data and processing
+      deferred to the Gemini 3.7 Flash model card.
+    cite:
+      page: 2
+      quote: Gemini 3.8 Flash is based on Gemini 3.7 Flash.
+disclosure_meta:
+  section_titles:
+    - Model Information
+    - Model Data
+    - Implementation and Sustainability
+    - Distribution
+    - Evaluation
+    - Intended Usage and Limitations
+    - Ethics and Content Safety
+    - Frontier Safety Assessment
+provenance:
+  extracted_by: llm_assisted
+  extracted_on: "2026-12-01"
+  verification: none
+notes: >-
+  Extracted by Claude in a Claude Code session from the PDF fetched from the
+  lab's host. All 8 pages were read; the benchmark results on page 5 are an
+  image and were not extracted. The card defers architecture, training data,
+  hardware, safety policies and the Frontier Safety assessment to the Gemini
+  3.7 Flash model card, which would be its own record; no value here is taken
+  from it. The release date is taken from the "Published: September, 2026"
+  line; the card gives no separate release date. The card does not mention a
+  Cyber variant. Every quote was verified mechanically by `syscards check`;
+  awaiting a human audit.

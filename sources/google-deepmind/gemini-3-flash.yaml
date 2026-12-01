@@ -1,0 +1,178 @@
+# Gemini 3 Flash model card, December 2025.
+# A six-page card that defers most sections to the Gemini 3 Pro model card and
+# its frontier safety assessment to the Gemini 3 Pro Frontier Safety Framework
+# Report. The content-safety table on page 5 and the red-teaming and frontier
+# safety paragraphs on page 6 are the substantive safety content.
+id: google-deepmind/gemini-3-flash/2025-12
+models:
+  - name: Gemini 3 Flash
+    developer: Google DeepMind
+    family: Gemini 3
+    release_date: "2025-12"
+    open_weights: false
+    modalities: [text, image, audio, video]
+document:
+  kind: model_card
+  title: Gemini 3 Flash Model Card
+  url: https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-3-Flash-Model-Card.pdf
+  published: "2025-12"
+  pages: 6
+  sha256: b2800104a47322d76d80a72bfb128ba7f0bacffc419ae9bb630eae289c761ba0
+  fetched: "2026-12-01"
+framework:
+  name: fsf
+  tier:
+    status: reported
+    value: CCL not reached
+    cite:
+      page: 6
+      quote: >-
+        As Gemini 3 Flash is less capable than Gemini 3 Pro, and the Gemini 3
+        Pro model results give us confidence that Gemini 3 Flash is unlikely to
+        reach any CCLs, we can rely on results reported for Gemini 3 Pro.
+      note: >-
+        Gemini 3 Flash was not itself evaluated against the FSF in this card.
+        The lab relies on the Gemini 3 Pro Preview results, which "did not
+        reach any critical capability levels (CCLs)", and deemed Gemini 3
+        Flash acceptable for deployment under the FSF's risk acceptance
+        criteria.
+  domains:
+    cbrn:
+      status: not_reported
+      note: >-
+        No per-domain results for Gemini 3 Flash; the card relies on the
+        Gemini 3 Pro Frontier Safety Framework Report (page 6).
+    cyber:
+      status: not_reported
+      note: >-
+        No per-domain results for Gemini 3 Flash; the card relies on the
+        Gemini 3 Pro Frontier Safety Framework Report (page 6).
+    ai_rnd:
+      status: not_reported
+      note: >-
+        No per-domain results for Gemini 3 Flash; the card relies on the
+        Gemini 3 Pro Frontier Safety Framework Report (page 6).
+    manipulation:
+      status: not_reported
+      note: >-
+        No per-domain results for Gemini 3 Flash; the card relies on the
+        Gemini 3 Pro Frontier Safety Framework Report (page 6).
+    misalignment:
+      status: not_reported
+      note: >-
+        No per-domain results for Gemini 3 Flash; the card relies on the
+        Gemini 3 Pro Frontier Safety Framework Report (page 6).
+evaluations:
+  alignment:
+    sabotage:
+      status: not_reported
+    scheming_or_deception:
+      status: not_reported
+    eval_awareness:
+      status: not_reported
+    sycophancy:
+      status: not_reported
+    reward_hacking:
+      status: not_reported
+    self_preservation:
+      status: not_reported
+  agentic_safety:
+    prompt_injection:
+      status: not_reported
+      note: Risks and mitigations are deferred to the Gemini 3 Pro model card.
+    computer_use_safety:
+      status: not_reported
+    tool_misuse:
+      status: not_reported
+  harm_and_honesty:
+    harmful_content_refusals:
+      status: reported
+      value: >-
+        Automated content-safety evaluations against Gemini 2.5 Flash:
+        text-to-text -3.1%, multilingual +0.1% (non-egregious), image-to-text
+        -2.3%, tone +3.8%, unjustified refusals -10.4%.
+      cite:
+        page: 5
+        quote: >-
+          Overall, Gemini 3 Flash outperforms Gemini 2.5 Flash across both
+          safety and tone, while keeping unjustified refusals low.
+        note: >-
+          Figures from the table on page 5. Page 6 says the evaluations were
+          improved and are not directly comparable with earlier Gemini model
+          cards, and that manual review found losses were "overwhelmingly
+          either a) false positives or b) not egregious".
+    jailbreak_robustness:
+      status: not_reported
+    honesty_or_hallucination:
+      status: not_reported
+      note: Known limitations are deferred to the Gemini 3 Pro model card.
+    bias:
+      status: not_reported
+    child_safety:
+      status: reported
+      value: Satisfied required launch thresholds in human red teaming.
+      cite:
+        page: 6
+        quote: >-
+          For child safety evaluations, Gemini 3 Flash satisfied required
+          launch thresholds, which were developed by expert teams to protect
+          children online and meet Google's commitments to child safety across
+          our models and Google products.
+  welfare:
+    status: not_reported
+third_party:
+  summary:
+    status: not_reported
+    note: >-
+      Red teaming is by "specialist teams who sit outside of the model
+      development team", which is internal. No external evaluator is named.
+  assessments: []
+mitigations:
+  deployment_safeguards:
+    status: not_reported
+    note: >-
+      "Mitigations" appears only in the "Risks and Mitigations" line (page 6),
+      which defers to the Gemini 3 Pro model card.
+  weight_security:
+    status: not_reported
+  monitoring_and_response:
+    status: not_reported
+training_disclosure:
+  data_cutoff:
+    status: not_reported
+    note: Training dataset is deferred to the Gemini 3 Pro model card (page 3).
+  compute:
+    status: not_reported
+    note: >-
+      Names the hardware (TPUs) and software (JAX and ML Pathways) but gives no
+      FLOPs, chip counts or hours.
+  method_notes:
+    status: reported
+    value: >-
+      Based on Gemini 3 Pro; training data and processing deferred to the
+      Gemini 3 Pro model card.
+    cite:
+      page: 2
+      quote: "Model dependencies: Gemini 3 Flash is based on Gemini 3 Pro."
+disclosure_meta:
+  section_titles:
+    - Model Information
+    - Model Data
+    - Implementation and Sustainability
+    - Distribution
+    - Evaluation
+    - Intended Usage and Limitations
+    - Ethics and Content Safety
+provenance:
+  extracted_by: llm_assisted
+  extracted_on: "2026-12-01"
+  verification: none
+notes: >-
+  Extracted by Claude in a Claude Code session from the PDF fetched from the
+  lab's host. All 6 pages were read; the benchmark results on page 4 are an
+  image and were not extracted. The card defers its frontier safety
+  assessment to the Gemini 3 Pro Frontier Safety Framework Report and most
+  other sections to the Gemini 3 Pro model card; no value here is taken from
+  either. The release date is taken from the "Published: December 2025"
+  line; the card gives no separate release date. Every quote was verified
+  mechanically by `syscards check`; awaiting a human audit.

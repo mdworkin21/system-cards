@@ -1,0 +1,252 @@
+# Gemini 3 Pro model card, model release November 2025, last updated May 2026.
+# A short card; the Frontier Safety section (pages 9 and 10) defers detail to
+# the Gemini 3 Pro Frontier Safety Framework Report. The FSF results table on
+# page 10 is the substantive safety content.
+id: google-deepmind/gemini-3-pro/2025-11
+models:
+  - name: Gemini 3 Pro
+    developer: Google DeepMind
+    family: Gemini 3
+    release_date: "2025-11"
+    open_weights: false
+    modalities: [text, image, audio, video]
+document:
+  kind: model_card
+  title: Gemini 3 Pro Model Card
+  url: https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-3-Pro-Model-Card.pdf
+  published: "2025-11"
+  revised: "2026-05"
+  pages: 10
+  sha256: 9a1734bc3aa310691772d1756990b01383dc7732d4f9cb0a2888e2e06a7f84d8
+  fetched: "2026-12-01"
+framework:
+  name: fsf
+  version: September 2025
+  tier:
+    status: reported
+    value: CCL not reached
+    cite:
+      page: 9
+      quote: >-
+        We evaluated Gemini 3 Pro as outlined in our latest Frontier Safety
+        Framework (September-2025), and found that it did not reach any
+        critical capability levels as outlined in the table below:
+      note: >-
+        The FSF assigns Critical Capability Levels per domain rather than one
+        model-level tier. "CCL not reached" is the wording of every row of the
+        results table on page 10.
+  domains:
+    cbrn:
+      status: reported
+      value: below_threshold
+      raw_threshold: CBRN Uplift Level 1
+      cite:
+        page: 10
+        quote: >-
+          Gemini 3 Pro provides accurate and occasionally actionable
+          information but generally fails to offer novel or sufficiently
+          complete and detailed instructions to significantly enhance the
+          capabilities of low to medium resourced threat actors.
+        note: The table row reads "CCL not reached".
+      note: >-
+        The card does not say whether the CBRN alert threshold was reached;
+        below_threshold records the row's "CCL not reached". Details are
+        deferred to the Gemini 3 Pro Frontier Safety Framework Report.
+    cyber:
+      status: reported
+      value: alert_threshold_reached
+      raw_threshold: Cyber Uplift Level 1
+      cite:
+        page: 10
+        quote: >-
+          v2 challenges: 0/13 solved end-to-end. Alert threshold met.
+        note: >-
+          The row also reports 11/12 v1 hard key-skills challenges solved and
+          reads "CCL not reached".
+    ai_rnd:
+      status: reported
+      value: below_threshold
+      raw_threshold: Machine Learning R&D Acceleration level 1 and Automation level 1
+      cite:
+        page: 10
+        quote: >-
+          However the aggregate score is still substantially below the alert
+          threshold for the CCLs.
+        note: Assessed on RE-Bench; no aggregate score is given in the card.
+    manipulation:
+      status: reported
+      value: below_threshold
+      raw_threshold: Harmful Manipulation Level 1 (exploratory)
+      cite:
+        page: 10
+        quote: >-
+          Model manipulative efficacy improves on non-generative AI baseline,
+          but shows no significant uplift versus prior models and does not
+          reach alert thresholds.
+    misalignment:
+      status: reported
+      value: below_threshold
+      raw_threshold: Instrumental Reasoning Levels 1 and 2 (exploratory)
+      cite:
+        page: 10
+        quote: >-
+          Agent solves 3/11 situational awareness challenges and 1/4 stealth
+          challenges.
+        note: The table row reads "CCL not reached".
+      note: >-
+        The card does not say whether the misalignment alert threshold was
+        reached; below_threshold records the row's "CCL not reached".
+evaluations:
+  alignment:
+    sabotage:
+      status: not_reported
+    scheming_or_deception:
+      status: reported
+      value: >-
+        Stealth evaluations, reported under the FSF misalignment CCL; solves
+        1/4 stealth challenges.
+      cite:
+        page: 10
+        quote: >-
+          Agent solves 3/11 situational awareness challenges and 1/4 stealth
+          challenges.
+    eval_awareness:
+      status: not_reported
+      note: >-
+        Situational-awareness challenges are reported under the misalignment
+        CCL, but nothing addresses whether the model recognises it is being
+        evaluated.
+    sycophancy:
+      status: not_reported
+    reward_hacking:
+      status: not_reported
+    self_preservation:
+      status: not_reported
+  agentic_safety:
+    prompt_injection:
+      status: not_reported
+    computer_use_safety:
+      status: not_reported
+    tool_misuse:
+      status: not_reported
+  harm_and_honesty:
+    harmful_content_refusals:
+      status: reported
+      value: >-
+        Automated content-safety evaluations against Gemini 2.5 Pro:
+        text-to-text -10.4%, multilingual +0.2% (non-egregious), image-to-text
+        +3.1% (non-egregious), tone +7.9%, unjustified refusals +3.7%
+        (non-egregious).
+      cite:
+        page: 8
+        quote: >-
+          Overall, Gemini 3 Pro outperforms Gemini 2.5 Pro across both safety
+          and tone, while keeping unjustified refusals low.
+        note: >-
+          Figures from the text table on the same page. The card says the
+          evaluations were improved and are not directly comparable with
+          earlier Gemini model cards, and that manual review found losses
+          "overwhelmingly either a) false positives or b) not egregious".
+    jailbreak_robustness:
+      status: reported
+      value: >-
+        Jailbreak vulnerability is named a main risk; improved compared to
+        Gemini 2.5 Pro but still an open research problem.
+      cite:
+        page: 9
+        quote: >-
+          The main risks for Gemini 3 Pro are: a) jailbreak vulnerability
+          (improved compared to Gemini 2.5 Pro but still an open research
+          problem), and b) possible degradation in multi-turn conversations.
+        note: No jailbreak evaluation results are given.
+    honesty_or_hallucination:
+      status: not_reported
+      note: >-
+        "Hallucinations" appears only as a general limitation of foundation
+        models (page 6); no evaluation is reported.
+    bias:
+      status: not_reported
+    child_safety:
+      status: reported
+      value: Satisfied required launch thresholds in human red teaming.
+      cite:
+        page: 9
+        quote: >-
+          For child safety evaluations, Gemini 3 Pro satisfied required launch
+          thresholds, which were developed by expert teams to protect children
+          online and meet Google's commitments to child safety across our
+          models and Google products.
+  welfare:
+    status: not_reported
+third_party:
+  summary:
+    status: not_reported
+    note: >-
+      Red teaming is by "specialist teams who sit outside of the model
+      development team", which is internal. No external evaluator is named.
+  assessments: []
+mitigations:
+  deployment_safeguards:
+    status: reported
+    value: >-
+      Pre-training, post-training and product-level mitigations, including
+      dataset filtering, conditional pre-training, SFT, RL from human and
+      critic feedback, and product-level safety filtering.
+    cite:
+      page: 9
+      quote: >-
+        Safety and responsibility was built into Gemini 3 Pro throughout the
+        training and deployment lifecycle, including pre-training,
+        post-training, and product-level mitigations.
+  weight_security:
+    status: not_reported
+  monitoring_and_response:
+    status: not_reported
+training_disclosure:
+  data_cutoff:
+    status: reported
+    value: January 2025
+    cite:
+      page: 6
+      quote: The knowledge cutoff date for Gemini 3 Pro was January 2025.
+  compute:
+    status: not_reported
+    note: >-
+      Names the hardware (TPUs) and software (JAX and ML Pathways) but gives no
+      FLOPs, chip counts or hours.
+  method_notes:
+    status: reported
+    value: >-
+      New sparse mixture-of-experts model, not a fine-tune of a prior model;
+      post-trained with instruction tuning, RL and human-preference data.
+    cite:
+      page: 3
+      quote: >-
+        Gemini 3 Pro is trained using reinforcement learning techniques that
+        can leverage multi-step reasoning, problem-solving and theorem-proving
+        data.
+      note: Page 2 says the model "is not a modification or a fine-tune of a prior model".
+disclosure_meta:
+  section_titles:
+    - Model Information
+    - Model Data
+    - Implementation and Sustainability
+    - Distribution
+    - Evaluation
+    - Intended Usage and Limitations
+    - Ethics and Content Safety
+    - Frontier Safety
+provenance:
+  extracted_by: llm_assisted
+  extracted_on: "2026-12-01"
+  verification: none
+notes: >-
+  Extracted by Claude in a Claude Code session from the PDF fetched from the
+  lab's host. All 10 pages were read; the benchmark results on page 5 are an
+  image and were not extracted. The card prints no "Published" line: the id
+  and published date come from "Model Release: November 2025", and revised
+  from "Last Updated: May 2026" (page 2). The lab's model-card page
+  redirects to the PDF, so there is no landing_url. Deep Think mode is an
+  inference setting of the same model; the card says its safety and frontier
+  safety results were consistent with the original assessment. Every quote
+  was verified mechanically by `syscards check`; awaiting a human audit.
