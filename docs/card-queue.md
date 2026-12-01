@@ -17,7 +17,7 @@ not fetched), `listed` (on the lab's index, document not located).
 |---|---|---|---|---|---|
 | 1 | Claude Opus 5.5 System Card | Anthropic | 2026-09-22 | verified | `anthropic/claude-opus-5.5/2026-09` |
 | 2 | GPT-6 Astra System Card | OpenAI | 2026-09-03 (revised to 10-30) | extracted | `openai/gpt-6-astra/2026-09`; 176 pp, sha256 `003c5fbc…`; covers GPT-6 Sol and Luna in Appendix A |
-| 3 | Gemini 4 Argon Model Card | Google DeepMind | 2026-10 (as printed) | extracted | `google-deepmind/gemini-4-argon/2026-10`. The model card is the record; the separate Safety & Security Report is not extracted |
+| 3 | Gemini 4 Argon Model Card; Gemini 4 Argon Safety & Security Report | Google DeepMind | 2026-10 (as printed) | extracted | Two records: `google-deepmind/gemini-4-argon/2026-10` (model card) and `google-deepmind/gemini-4-argon-safety-report/2026-10` (`kind: risk_report`; storage.googleapis.com/deepmind-media/gemini/gemini_4_safety_report.pdf, 217 pp, `8124f190…`) |
 | 4 | Claude Sonnet 5.5 System Card | Anthropic | 2026-09-28 | extracted | `anthropic/claude-sonnet-5.5/2026-09`; assets.claude.com/870c8f525702625d2c62fc6dd04c857e3250bec1.pdf (the landing page redirects there), 148 pp, sha256 `89cfd6a6…` |
 | 5 | Claude Haiku 5.5 System Card | Anthropic | 2026-10-07 | cached | 144 pp, sha256 `d5dbaab6…` |
 | 6 | Addendum to GPT-6 Astra: GPT-6.1 Sol; GPT-6.1 Terra | OpenAI | 2026-09-29; 2026-10-26 | extracted | `openai/gpt-6.1-sol/2026-09` (48 pp, `1ae4ad6f…`) and `openai/gpt-6.1-terra/2026-10` (36 pp, `c9db3076…`; the PDF prints no date, so the date is the landing page's) |
@@ -37,7 +37,7 @@ decide per document whether the schema fits before extracting.
 | GPT-Rosalind-6 System Card Addendum | OpenAI | 2026-10-30 | listed | Addendum; purpose not checked |
 | ChatGPT Images 2.6 System Card | OpenAI | 2026-11-04 | listed | Image model; weak fit |
 | Gemini Robotics ER 2; Robotics On-Device 2 | Google DeepMind | 2026-07-30 | listed | Embodied models; weak fit |
-| Gemini 3.8 Flash Model Card | Google DeepMind | 2026-09 | url | storage.googleapis.com/deepmind-media/Model-Cards/Gemini-3-8-Flash-Model-Card.pdf; a "3.8 Flash Cyber" variant is reported second-hand only |
+| Gemini 3.8 Flash Model Card | Google DeepMind | 2026-09 | extracted | `google-deepmind/gemini-3.8-flash/2026-09`; 8 pp, `fd9b9494…`. The card does not mention a Cyber variant |
 
 ## 3. Backfills (optional)
 
@@ -54,10 +54,10 @@ resolved from anthropic.com/transparency.
 | 5 | Claude Opus 4.5 System Card | Anthropic | extracted | `anthropic/claude-opus-4.5/2025-11`; 153 pp, sha256 `33be92ef…` |
 | 6 | GPT-5.6 System Card | OpenAI | extracted | `openai/gpt-5.6/2026-07`; GPT-5.6 Sol, Terra, Luna; deploymentsafety.openai.com/gpt-5-6/gpt-5-6.pdf, 82 pp, `aa8073bc…`, revised 2026-08-19 |
 | 7 | GPT-5.5 System Card | OpenAI | extracted | `openai/gpt-5.5/2026-04`; GPT-5.5 and GPT-5.5 Pro; deploymentsafety.openai.com/gpt-5-5/gpt-5-5.pdf, 46 pp, `31133a3f…`, revised 2026-08-19 |
-| 8 | Gemini 3 Pro Model Card | Google DeepMind | listed | deepmind.google/models/model-cards/gemini-3-pro |
+| 8 | Gemini 3 Pro Model Card | Google DeepMind | extracted | `google-deepmind/gemini-3-pro/2025-11` ("Model Release: November 2025", last updated May 2026); 10 pp, `9a1734bc…` |
 | 9 | Claude Fable 5 & Mythos 5; Mythos Preview; Sonnet 5 | Anthropic | url | assets.claude.com/57a52ea7…, 7624816413…, 283ef97c… |
 | 10 | Sonnet 4.5; Haiku 4.5; Claude 3.7 Sonnet | Anthropic | listed | On the transparency hub; older lines |
-| 11 | Gemini 3.5 to 3.7 Flash, Gemini 3 Flash | Google DeepMind | listed | Flash line, if a Flash series is wanted |
+| 11 | Gemini 3 Flash; 3.5, 3.6, 3.7 Flash | Google DeepMind | extracted | `google-deepmind/gemini-3-flash/2025-12`, `gemini-3.5-flash/2026-05`, `gemini-3.6-flash/2026-07`, `gemini-3.7-flash/2026-08`. Not extracted: the separate Gemini 3.7 Flash FSF report (storage.googleapis.com/deepmind-media/gemini/gemini_3-7_flash_fsf_report.pdf) |
 
 Not on the transparency hub as of 2026-11-08: Claude Opus 4 and 4.1, so the
 Opus line currently starts at 4.5.
