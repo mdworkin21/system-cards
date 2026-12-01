@@ -144,16 +144,11 @@ third_party:
   assessments: []
 mitigations:
   deployment_safeguards:
-    status: reported
-    value: >-
-      States that mitigations across Frontier Safety were recently
-      strengthened; no details given.
-    cite:
-      page: 6
-      quote: >-
-        In addition to this, we are continually working to improve jailbreak
-        resistance and have recently strengthened the mitigations across
-        Frontier Safety.
+    status: not_reported
+    note: >-
+      The card says only that Google has "recently strengthened the
+      mitigations across Frontier Safety" (page 6) and describes no
+      safeguard; the keyword net's "mitigation" hit is that sentence.
   weight_security:
     status: not_reported
   monitoring_and_response:
