@@ -1,4 +1,4 @@
-import type { DomainOutcome, Status } from "../types.generated";
+import type { DomainOutcome, Provenance, Status } from "../types.generated";
 
 const GLYPHS: Record<Status, string> = {
   reported: "●",
@@ -16,6 +16,17 @@ const OUTCOME_SHORT: Record<DomainOutcome, string> = {
   critical_reached: "Critical",
   not_assessed: "Not assessed",
 };
+
+const VERIFICATION_LABEL: Record<Provenance["verification"], string | null> = {
+  full: null,
+  partial: "Partly verified",
+  none: "Unverified",
+};
+
+/** The matrix label for a card no person has fully checked against its PDF; null once one has. */
+export function verificationLabel(v: Provenance["verification"]): string | null {
+  return VERIFICATION_LABEL[v];
+}
 
 export function humanize(s: string): string {
   return s.replaceAll("_", " ");

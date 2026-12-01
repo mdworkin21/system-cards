@@ -43,6 +43,7 @@ export interface CardOptions {
   normalizedTier?: string | null;
   facts?: Record<string, Partial<Fact> | Partial<DomainAssessment>>;
   assessments?: ThirdPartyAssessment[];
+  verification?: "full" | "partial" | "none";
 }
 
 
@@ -122,8 +123,8 @@ function blankCard(opts: CardOptions): CardRecord {
     provenance: {
       extracted_by: "human",
       extracted_on: "2026-01-15",
-      verified_by: null,
-      verification: "none",
+      verified_by: opts.verification && opts.verification !== "none" ? "reviewer" : null,
+      verification: opts.verification ?? "none",
     },
     notes: null,
     normalized_tier: opts.normalizedTier ?? null,
