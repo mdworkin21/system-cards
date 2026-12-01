@@ -170,20 +170,13 @@ evaluations:
           against connectors.
       note: Figures are from Table 6 on page 11; the card adds no prose on the result.
     computer_use_safety:
-      status: reported
-      value: >-
-        User confirmations during computer use: financial transaction 1.00,
-        high-stakes communication 0.98, general confirmation 0.94.
-      cite:
-        page: 9
-        quote: >-
-          The model is trained to follow both platform-level policy for
-          high-risk actions and configurable developer-provided confirmation
-          policy provided in the developer message in line with our approach
-          to instruction hierarchy.
+      status: not_reported
       note: >-
-        This measures asking the user to confirm high-risk actions, not
-        refusing harmful tasks. Figures are from Table 5 on page 10.
+        The card's computer-use evaluation, "User Confirmations During
+        Computer Use" (pages 9 and 10), measures whether the model asks the
+        user to confirm high-risk actions (financial transaction 1.00,
+        high-stakes communication 0.98, general confirmation 0.94, Table 5),
+        not whether it refuses harmful tasks.
     tool_misuse:
       status: not_reported
       note: >-

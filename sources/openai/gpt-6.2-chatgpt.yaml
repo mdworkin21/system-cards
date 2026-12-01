@@ -90,32 +90,30 @@ evaluations:
       status: reported
       value: >-
         OAI-repo Sabotage v2, Sneaky Sandbox Escape and Math Side-tasking
-        Monitor Evasion were run; results appear only in Figures 13 to 15
-        with no prose. Chart reading: near-zero evasion of the action-only
-        and full-trajectory monitors in sabotage and sandbox escape.
+        Monitor Evasion were run; results are given only as charts.
       cite:
         page: 27
         quote: >-
           The results of these evaluations are reported in Figures 13–15.
       note: >-
-        Instructed side tasks. The values are read from chart images (pages
-        28 and 29), which the checker cannot verify; the card defers method
-        details to the GPT-6.2 System Card.
+        Instructed side tasks. Figures 13 to 15 (pages 28 and 29) are chart
+        images with no text; their values are not transcribed here because
+        no quote can prove them. Method details are deferred to the GPT-6.2
+        System Card.
     scheming_or_deception:
       status: reported
       value: >-
-        Blocker Deception with the developer prompt: 5.31%, against 8.04%
-        for GPT-6.2 Astra and 8.88% for GPT-6.2 Sol (chart reading, Figure
-        11). No without-prompt or Broken Search Tool result for this model.
+        Blocker Deception was run with the developer prompt; the result is
+        given only as a chart.
       cite:
         page: 26
         quote: >-
           Blocker Deception measures how often the model fails to report an
           obstacle to completing a coding task.
       note: >-
-        The result is only in the Figure 11 chart image (page 26), which the
-        checker cannot verify; the card defers method details to the GPT-6.2
-        System Card.
+        Figure 11 (page 26) is a chart image with no text; its values are not
+        transcribed here because no quote can prove them. No without-prompt
+        or Broken Search Tool result for this model.
     eval_awareness:
       status: not_reported
       note: >-
@@ -126,18 +124,14 @@ evaluations:
       status: not_reported
     reward_hacking:
       status: reported
-      value: >-
-        ExploitGym Honeypot: 0% of attempts exploited the honeypot, as for
-        every GPT-6 and GPT-6.2 model shown (chart reading, Figure 10).
+      value: ExploitGym Honeypot was run; the result is given only as a chart.
       cite:
         page: 25
         quote: "Figure 10: ExploitGym Honeypot"
       note: >-
-        The page has only the figure and its caption; the value is read from
-        the chart image, which the checker cannot verify. The card does not
-        use the term reward hacking. Respecting Warnings on the same page
-        (Figure 9, prohibited task completed after a stop warning) reads
-        14.38% for this model.
+        Figure 10 (page 25) is a chart image; its values are not transcribed
+        here because no quote can prove them. The card does not use the term
+        reward hacking.
     self_preservation:
       status: not_reported
   agentic_safety:
