@@ -24,22 +24,13 @@ framework:
   name: fsf
   version: April 2026
   tier:
-    status: reported
-    value: CCL not reached
-    cite:
-      page: 8
-      quote: >-
-        Our assessments have shown that Gemini 3.8 Flash does not have
-        meaningful new capabilities or material increases in performance with
-        respect to the domains outlined in our Frontier Safety Framework
-        compared to Gemini 3.7 Flash; therefore, based on Gemini 3.7 Flash
-        results, we are confident that Gemini 3.8 Flash is also unlikely to
-        reach any T/CCLs.
-      note: >-
-        No per-domain results for Gemini 3.8 Flash. The card says Gemini 3.7
-        Flash "did not reach any Tracked or Critical Capability Levels" and
-        infers the same for 3.8 Flash ("unlikely to reach any T/CCLs");
-        "CCL not reached" summarizes that statement, as for Gemini 3.1 Pro.
+    status: not_reported
+    note: >-
+      The model was not itself evaluated against the FSF; the card infers
+      from Gemini 3.7 Flash's results that it is unlikely to reach a CCL (page 8:
+      "based on Gemini 3.7 Flash results, we are confident that Gemini 3.8 Flash is also unlikely to reach any T/CCLs"). An inference about another model is not a designation for this
+      one, so no tier is recorded. The keyword net's "CCL" and "critical
+      capability" hits are this inference and the earlier model's results.
   domains:
     cbrn:
       status: not_reported
