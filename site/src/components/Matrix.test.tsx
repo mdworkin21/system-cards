@@ -22,7 +22,7 @@ async function renderAt(url: string) {
   await screen.findByRole("table");
   return {
     groupRows: container.querySelectorAll("tr.group-row").length,
-    models: [...container.querySelectorAll("tbody th[scope=row]")].map((th) => th.textContent),
+    models: [...container.querySelectorAll("tbody th[scope=row] a")].map((a) => a.textContent),
   };
 }
 
@@ -105,7 +105,7 @@ it("drops the lab filter from the URL when All labs is chosen", async () => {
   await user.click(screen.getByRole("combobox", { name: "Lab" }));
   await user.click(await screen.findByRole("option", { name: "All labs" }));
   expect(router.state.location.search).toBe("");
-  expect(screen.getAllByRole("rowheader").map((th) => th.textContent)).toEqual(["Model X", "Model Y", "Model Z"]);
+  expect(screen.getAllByRole("rowheader").map((th) => th.querySelector("a")?.textContent)).toEqual(["Model X", "Model Y", "Model Z"]);
 });
 
 it("clears every filter, and a name edit still in flight with them", async () => {
@@ -120,6 +120,6 @@ it("clears every filter, and a name edit still in flight with them", async () =>
     fireEvent.click(screen.getByRole("button", { name: "Clear" }));
   });
   expect(router.state.location.search).toBe("");
-  expect(screen.getAllByRole("rowheader").map((th) => th.textContent)).toEqual(["Model X", "Model Y", "Model Z"]);
+  expect(screen.getAllByRole("rowheader").map((th) => th.querySelector("a")?.textContent)).toEqual(["Model X", "Model Y", "Model Z"]);
   expect(box).toHaveValue("");
 });

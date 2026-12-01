@@ -1,7 +1,7 @@
 import { Link } from "react-router";
 import { modelNames, type CellKind } from "@/lib/columns";
 import { factAt, groupCount, groupPaths, type AnyFact } from "@/lib/facts";
-import { cardHref, humanize, pdfPageUrl } from "@/lib/format";
+import { cardHref, humanize, pdfPageUrl, verificationLabel } from "@/lib/format";
 import type { CardRecord, Dataset, DomainAssessment } from "@/types.generated";
 import { CiteDetails, CitePopover } from "./CitePopover";
 import { OutcomeMeter } from "./OutcomeMeter";
@@ -16,11 +16,7 @@ interface Props {
 export function MatrixCell({ card, cell, ds }: Props) {
   switch (cell.kind) {
     case "model":
-      return (
-        <Link className="font-medium text-foreground underline-offset-4 hover:underline" to={cardHref(card.id)}>
-          {modelNames(card)}
-        </Link>
-      );
+      return <ModelCell card={card} />;
     case "tier":
       return <TierCell card={card} ds={ds} />;
     case "domain":
@@ -34,6 +30,22 @@ export function MatrixCell({ card, cell, ds }: Props) {
     case "published":
       return <span className="num">{card.document.published ?? "—"}</span>;
   }
+}
+
+function ModelCell({ card }: { card: CardRecord }) {
+  const unverified = verificationLabel(card.provenance.verification);
+  return (
+    <>
+      <Link className="font-medium text-foreground underline-offset-4 hover:underline" to={cardHref(card.id)}>
+        {modelNames(card)}
+      </Link>
+      {unverified && (
+        <span className="label-caps ml-2" title="Quotes are machine-checked; no person has read every cite yet">
+          {unverified}
+        </span>
+      )}
+    </>
+  );
 }
 
 /** A fact that is not `reported`: its mark, with the cite on hover when it has one. */
