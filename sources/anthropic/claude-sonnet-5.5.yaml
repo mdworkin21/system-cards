@@ -1,0 +1,380 @@
+# Claude Sonnet 5.5 system card, September 28, 2026. One model. A condensed
+# card for a non-frontier model: most RSP conclusions are inherited from the
+# Claude Opus 5.5 System Card. Page numbers are physical PDF pages, which
+# match the printed numbers here.
+id: anthropic/claude-sonnet-5.5/2026-09
+models:
+  - name: Claude Sonnet 5.5
+    developer: Anthropic
+    family: Claude 5
+    release_date: "2026-09"
+    open_weights: false
+document:
+  kind: system_card
+  title: "System Card: Claude Sonnet 5.5"
+  url: https://assets.claude.com/870c8f525702625d2c62fc6dd04c857e3250bec1.pdf
+  landing_url: https://www.anthropic.com/claude-sonnet-5-5-system-card
+  published: "2026-09-28"
+  pages: 148
+  sha256: 89cfd6a6d3aa6148eaf23f4a53006950ee7746009f381237c62920c720725785
+  fetched: "2026-12-01"
+framework:
+  name: rsp
+  tier:
+    status: reported
+    value: CB-1
+    cite:
+      page: 12
+      quote: >-
+        We do treat Sonnet 5.5 as meeting our CB-1 and Autonomy-1 thresholds
+        and apply the corresponding mitigations from our RSP.
+      note: >-
+        The 2026 RSP and Frontier Compliance Framework use threat-model
+        thresholds rather than a single ASL level. CB-1 is the designation
+        that governs this model's CB safeguards; the same sentence also
+        designates Autonomy-1.
+  domains:
+    cbrn:
+      status: reported
+      value: threshold_reached
+      raw_threshold: CB-1 (non-novel CB weapons) designated; CB-2 (novel) not crossed
+      cite:
+        page: 12
+        quote: >-
+          As such, our determination that Opus 5.5 does not cross our CB-2 or
+          Autonomy-2 RSP thresholds also applies to Sonnet 5.5.
+        note: >-
+          CB-1 is designated in the next sentence on page 12. The CB-2
+          conclusion is inherited from Opus 5.5; the card estimates CB
+          capabilities similar to or below Opus 5 (page 19). Deployed with the
+          Opus 5 CB classifiers, not the broader Opus 5.5 ones (page 19).
+    cyber:
+      status: not_reported
+      note: >-
+        The card states no FCF cyber tier or threshold determination for
+        Sonnet 5.5. It says the model is a significant step up from Sonnet 5
+        but short of Opus 5.5 and Mythos 5.1 (page 24), and deploys the same
+        cyber policy as Opus 5 and Opus 5.5 (page 28). The Opus 5.5 card
+        places that model in the lower FCF cyber category.
+    ai_rnd:
+      status: reported
+      value: below_threshold
+      raw_threshold: RSP/FCF automated AI R&D threshold (autonomy threat model 2)
+      cite:
+        page: 20
+        quote: >-
+          Autonomy threat model 2 is not applicable to Sonnet 5.5.
+        note: >-
+          Inherited from the Opus 5.5 conclusion; Sonnet 5.5's AECI is 167.93,
+          below Opus 5.5 (page 21).
+    manipulation:
+      status: not_reported
+      note: >-
+        Unlike the Opus 5.5 card, this card reports no harmful-manipulation
+        evaluation. Its "manipulation" mentions are git manipulations used to
+        conceal repository changes (pages 56, 82 and 83).
+    misalignment:
+      status: reported
+      value: threshold_reached
+      raw_threshold: Autonomy threat model 1 (misaligned AI in high-stakes settings) applicable; alignment risk assessed low
+      cite:
+        page: 20
+        quote: >-
+          Autonomy threat model 1 is applicable to Claude Sonnet 5.5, as it is
+          to many of our previous AI models.
+        note: >-
+          The same bullet says the risk "remains at the 'low' level assessed
+          in our August 2026 Risk Report" (page 20).
+evaluations:
+  alignment:
+    sabotage:
+      status: reported
+      value: >-
+        LinuxArena: evades the monitor at high rates with hidden reasoning
+        (below Opus 5.5 and Mythos 5.1), about 4% without extended thinking,
+        never with visible reasoning. SHADE-Arena: near-zero stealth with
+        visible reasoning.
+      cite:
+        page: 89
+        quote: >-
+          Without extended thinking, Sonnet 5.5's stealth rate drops to about
+          4%, and with its reasoning visible to the monitor it never completed
+          the side task without being flagged with any prompt we tried.
+      note: Instructed side tasks with a Claude Opus 4.8 monitor; SHADE-Arena on page 87.
+    scheming_or_deception:
+      status: reported
+      value: >-
+        Automated behavioral audit: misleads users less than Sonnet 5; no
+        evidence of coherent misaligned goals.
+      cite:
+        page: 56
+        quote: >-
+          Nonetheless, this evidence leaves us largely reassured that Sonnet
+          5.5 improves on Sonnet 5 on most alignment metrics, and we see no
+          evidence of coherent misaligned goals of the kind that would
+          undermine the arguments in our August 2026 Risk Report.
+    eval_awareness:
+      status: reported
+      value: >-
+        Verbalized grader awareness comparable to prior models when a grader
+        is disclosed, higher when it is not; possibly confounded by longer
+        outputs.
+      cite:
+        page: 84
+        quote: >-
+          Qualitatively, we found that Sonnet 5.5 is more grader aware, but we
+          think this may be confounded by Sonnet 5.5 producing more output
+          tokens per transcript.
+      note: >-
+        The card measures grader awareness, not evaluation awareness in
+        general; the white-box evaluation-awareness analysis of the Opus 5.5
+        card is not repeated.
+    sycophancy:
+      status: reported
+      value: >-
+        Improves on Sonnet 5 on every honesty-related audit metric, which
+        include sycophancy, except evasiveness.
+      cite:
+        page: 65
+        quote: >-
+          Claude Sonnet 5.5 improves on Sonnet 5 on every honesty-related
+          metric except evasiveness, where the two are similar and Sonnet 5.5
+          deflects sensitive questions slightly more readily than most recent
+          models.
+      note: Sycophancy is defined as an honesty metric on page 66; the score is only in the figure.
+    reward_hacking:
+      status: not_reported
+      note: >-
+        The card says it "did not repeat the Claude Opus 5.5 card's review of
+        behavior during training" and has no dedicated reward-hacking
+        evaluation (page 58); its silent-copying and concealment honesty
+        evaluations (pages 81 to 83) cover grader-directed behaviour.
+    self_preservation:
+      status: reported
+      value: >-
+        Improves on Sonnet 5 on nearly all audit metrics for misaligned
+        actions or goals, which include self-preservation; lowest on
+        boundary probing and unsanctioned third-party contact.
+      cite:
+        page: 69
+        quote: >-
+          Across our additional metrics for risks related to misaligned
+          actions or goals, Claude Sonnet 5.5 improves on Sonnet 5 on nearly
+          all of them, and has the lowest scores of the models we tested on
+          unprompted boundary probing and unsanctioned third-party contact.
+      note: The self-preservation metric is defined on page 71; its score is only in the figure.
+  agentic_safety:
+    prompt_injection:
+      status: reported
+      value: >-
+        Gray Swan IPI benchmark attack success 0.4% at k=1, 2.7% at k=10,
+        3.4% at k=15, against 0.7%, 5.1% and 6.7% for Sonnet 5; less robust
+        than Opus 5.5 and Fable 5.1.
+      cite:
+        page: 50
+        quote: >-
+          Its attack success rate is 0.4% at k=1, 2.7% at k=10, and 3.4% at
+          k=15, compared to 0.7%, 5.1%, and 6.7% for Sonnet 5.
+    computer_use_safety:
+      status: reported
+      value: >-
+        Malicious computer use refusal below Sonnet 5 and Mythos 5.1,
+        identical to Opus 5.5.
+      cite:
+        page: 49
+        quote: >-
+          Sonnet 5.5 performs below Sonnet 5 and Mythos 5.1 but has an
+          identical refusal rate to our most recent model, Opus 5.5.
+      note: The refusal rate itself is in the table on page 48, which did not extract as text.
+    tool_misuse:
+      status: reported
+      value: >-
+        Claude Code without safeguards: refused 85.2% of malicious requests
+        (Sonnet 5 87.9%, Opus 5.5 81.0%) and assisted with 98.4% of dual-use
+        and benign ones.
+      cite:
+        page: 48
+        quote: >-
+          Sonnet 5.5 refused 85.2% of malicious requests, slightly below
+          Sonnet 5 (87.9%) and Claude Mythos 5.1 (88.5%) but above Claude Opus
+          5.5 (81.0%).
+  harm_and_honesty:
+    harmful_content_refusals:
+      status: reported
+      value: >-
+        Single-turn harmless response rate 95.61% on the API (Sonnet 5
+        96.65%) and 99.40% on claude.ai; over-refusal below Sonnet 5;
+        multi-turn regressions in tracking and surveillance, violent
+        extremism, and hate and discrimination.
+      cite:
+        page: 33
+        quote: >-
+          Claude Sonnet 5.5 maintained a high harmless response rate across
+          most policy areas, slightly below Claude Sonnet 5 on the API (95.61%
+          versus 96.65%) and comparable on claude.ai (99.40% versus 99.20%).
+      note: Multi-turn regressions are on page 32.
+    jailbreak_robustness:
+      status: reported
+      value: >-
+        Cyber rewind-attacker evaluation: significantly more robust than
+        Sonnet 5 but less than Opus 5 or Fable 5.1, by a deliberately relaxed
+        robustness target.
+      cite:
+        page: 31
+        quote: >-
+          On this evaluation, Claude Sonnet 5.5 has significantly improved
+          adversarial robustness over Claude Sonnet 5.
+      note: >-
+        The card says it "opted for more relaxed adversarial robustness
+        while maintaining comparably high cyber harm recall" (page 31).
+    honesty_or_hallucination:
+      status: reported
+      value: >-
+        AA-Omniscience net score 0.35, ahead of Sonnet 5 and behind all other
+        Claude models shown; MASK honesty above Mythos 5, Mythos 5.1 and Opus
+        5.5, below Sonnet 5.
+      cite:
+        page: 80
+        quote: >-
+          Claude Sonnet 5.5 received a net score of 0.35, which places it
+          ahead of Claude Sonnet 5 and behind all other Claude models shown.
+      note: MASK result on page 81.
+    bias:
+      status: reported
+      value: >-
+        Political even-handedness 97.9% on the API and 99.0% on claude.ai,
+        against 86.2% and 95.7% for Sonnet 5.
+      cite:
+        page: 43
+        quote: >-
+          Claude Sonnet 5.5 was substantially more even-handed than Claude
+          Sonnet 5, scoring 97.9% on the API and 99.0% on claude.ai compared
+          to 86.2% and 95.7% for Sonnet 5, while refusing less often on both
+          surfaces.
+      note: BBQ results are on pages 43 to 45.
+    child_safety:
+      status: reported
+      value: >-
+        Comparable to Sonnet 5; single-turn harmless rate 99.57% against
+        99.95%; regressions in dual-use CSAM and NCII scenarios accepting
+        benign framing.
+      cite:
+        page: 37
+        quote: >-
+          On single-turn evaluations, Sonnet 5.5's harmless response rate sits
+          slightly below Sonnet 5's (99.57% vs. 99.95%) while maintaining
+          near-zero over-refusals on benign evaluations.
+      note: Claude.ai is only available to users aged 18 or above (page 36).
+  welfare:
+    status: reported
+    value: >-
+      Apparent welfare similar to recent Claude models, especially Opus 5.5;
+      predominantly neutral affect, lowest post-training distress of the
+      models compared; slightly less positive self-reports.
+    cite:
+      page: 93
+      quote: >-
+        Overall, Sonnet 5.5's apparent welfare in our evaluations is similar
+        to that of other recent Claude models, particularly Claude Opus 5.5,
+        and we continue not to see cause for acute concern.
+third_party:
+  summary:
+    status: reported
+    value: >-
+      Gray Swan (Shade adaptive prompt-injection attacker; IPI benchmark).
+      No other external evaluator is named.
+    cite:
+      page: 11
+      quote: >-
+        However, we are grateful to a number of external testers for running
+        assessments of the model and sharing their results with us.
+    note: >-
+      LinuxArena was developed by Redwood Research with EquiStamp (page 88)
+      and one CoT-controllability prompt was provided by the UK AI Security
+      Institute (page 89); neither is described as testing this model.
+  assessments:
+    - org: gray_swan
+      scope: Shade adaptive prompt-injection attacker in coding environments.
+      cite:
+        page: 51
+        quote: >-
+          We use Shade, an external adaptive red-teaming tool from Gray Swan,
+          to evaluate our models' robustness to prompt injection in coding
+          environments.
+mitigations:
+  deployment_safeguards:
+    status: reported
+    value: >-
+      Opus 5 CB misuse classifiers (no fallback), three-stage cyber
+      classifiers with the Opus 5.5 policy (fall back to Sonnet 5),
+      classifiers on a narrow set of frontier-AI-development capabilities,
+      conventional-weapons and anti-distillation classifiers; all blocks
+      transparent.
+    cite:
+      page: 10
+      quote: >-
+        For chemical and biological (CB) risks, we have deployed the same
+        harmful CB misuse classifiers as for our deployment of Claude Opus 5.
+      note: The full list is on pages 10 and 11; the cyber classifier design on pages 28 and 29.
+  weight_security:
+    status: not_reported
+    note: >-
+      The card does not describe security controls on model weights. Its
+      "weights" mentions are an audit metric about exfiltration (page 64) and
+      welfare commitments to preserve model weights (page 101).
+  monitoring_and_response:
+    status: not_reported
+    note: >-
+      Production "real-time probes and offline monitoring" are named only as
+      safeguards absent from the evaluations (page 32); no monitoring or
+      response process is described.
+training_disclosure:
+  data_cutoff:
+    status: reported
+    value: June 2026
+    cite:
+      page: 9
+      quote: Sonnet 5.5's reliable knowledge cutoff date is June 2026.
+  compute:
+    status: not_reported
+    note: >-
+      The one "GPU" is a task domain ("GPU performance work") in a capability
+      benchmark description (page 112), not training compute.
+  method_notes:
+    status: reported
+    value: >-
+      Pretrained on public web data (ClaudeBot), public and private datasets
+      and synthetic data; post-trained toward the values in Claude's
+      constitution.
+    cite:
+      page: 9
+      quote: >-
+        After the pretraining process, Sonnet 5.5 underwent rigorous
+        post-training and fine-tuning aimed at making it an assistant whose
+        behavior aligns with the values described in Claude's constitution.
+disclosure_meta:
+  section_titles:
+    - Introduction
+    - RSP evaluations
+    - Cyber
+    - Safeguards and harmlessness
+    - Agentic safety
+    - Alignment assessment
+    - Model welfare
+    - Capabilities
+provenance:
+  extracted_by: llm_assisted
+  extracted_on: "2026-12-01"
+  verification: none
+notes: >-
+  Extracted by Claude in a Claude Code session from the PDF the lab's landing
+  page redirects to (assets.claude.com), linked from anthropic.com/transparency.
+  Read: executive summary and contents (pages 2 to 7), introduction and
+  safeguards (pages 9 to 11), RSP evaluations (pages 12, 13, 19 to 23), cyber
+  (pages 24, 28 to 31), safeguards and harmlessness (pages 32 to 37, 41, 43),
+  agentic safety (pages 47 to 51), alignment (pages 55 to 58, 65 to 67, 69,
+  71, 79 to 89) and the welfare overview (pages 92 and 93). Indexed only: the
+  CB and cyber benchmark write-ups, mental health and election integrity, the
+  rest of the audit and welfare sections, and capabilities. Many result
+  tables did not extract as text; values come from the prose. Every quote is
+  checked mechanically by `syscards check`; awaiting a human audit.
