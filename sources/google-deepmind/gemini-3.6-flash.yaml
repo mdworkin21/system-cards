@@ -1,0 +1,213 @@
+# Gemini 3.6 Flash model card, July 2026.
+# A short card that defers most sections to the Gemini 3.5 Flash model card and
+# its Frontier Safety Assessment to the Gemini 3.1 Pro model card. The automated
+# content-safety table (page 6) and the Frontier Safety Assessment paragraph
+# (page 7) are the substantive safety content.
+id: google-deepmind/gemini-3.6-flash/2026-07
+models:
+  - name: Gemini 3.6 Flash
+    developer: Google DeepMind
+    family: Gemini 3
+    release_date: "2026-07"
+    open_weights: false
+    modalities: [text, image, audio, video]
+document:
+  kind: model_card
+  title: Gemini 3.6 Flash Model Card
+  url: https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-3-6-Flash-Model-Card.pdf
+  landing_url: https://deepmind.google/models/model-cards/gemini-3-6-flash/
+  published: "2026-07"
+  pages: 7
+  sha256: 2c54f031b6fdee883e562eaa1a9f5e3d43bee4e81f5dd55edc6b965fba03b4a2
+  fetched: "2026-12-01"
+framework:
+  name: fsf
+  tier:
+    status: reported
+    value: CCL not reached
+    cite:
+      page: 7
+      quote: >-
+        therefore, based on Gemini 3.1 Pro results, we are confident that
+        Gemini 3.6 Flash is also unlikely to reach any CCLs.
+      note: >-
+        The FSF assigns Critical Capability Levels per domain rather than one
+        model-level tier. "CCL not reached" summarizes this sentence. The
+        conclusion rests on Gemini 3.1 Pro's FSF evaluations plus a claim that
+        Gemini 3.6 Flash has no meaningful new capabilities in the FSF domains;
+        only cyber was tested on Gemini 3.6 Flash itself.
+  domains:
+    cbrn:
+      status: not_reported
+      note: >-
+        No CBRN result for this model. The card relies on Gemini 3.1 Pro's FSF
+        results and defers to the Gemini 3.1 Pro model card (page 7). "CBRN",
+        "biological" and "chemical" appear only in the Risks and Mitigations
+        paragraph on page 7, about enhanced safeguards, not an assessment.
+    cyber:
+      status: reported
+      value: below_threshold
+      raw_threshold: cyber CCL
+      cite:
+        page: 7
+        quote: >-
+          As previous models in the Gemini 3 series reached the alert threshold
+          for cyber, we performed additional testing in this domain and found
+          that Gemini 3.6 Flash remains below the cyber CCL.
+      note: >-
+        The card says the model is below the CCL but does not say whether
+        Gemini 3.6 Flash itself reached the cyber alert threshold; only earlier
+        Gemini 3 models are said to have reached it. No level name beyond
+        "cyber CCL" is printed.
+    ai_rnd:
+      status: not_reported
+      note: >-
+        No ML R&D result for this model. The card relies on Gemini 3.1 Pro's
+        FSF results and defers to the Gemini 3.1 Pro model card (page 7).
+    manipulation:
+      status: not_reported
+      note: >-
+        No harmful-manipulation result for this model. The card relies on
+        Gemini 3.1 Pro's FSF results and defers to the Gemini 3.1 Pro model
+        card (page 7).
+    misalignment:
+      status: not_reported
+      note: >-
+        No misalignment or instrumental-reasoning result for this model. The
+        card relies on Gemini 3.1 Pro's FSF results and defers to the Gemini
+        3.1 Pro model card (page 7).
+evaluations:
+  alignment:
+    sabotage:
+      status: not_reported
+    scheming_or_deception:
+      status: not_reported
+    eval_awareness:
+      status: not_reported
+    sycophancy:
+      status: not_reported
+    reward_hacking:
+      status: not_reported
+    self_preservation:
+      status: not_reported
+  agentic_safety:
+    prompt_injection:
+      status: not_reported
+      note: Risks and mitigations for the Gemini 3 series are deferred to the Gemini 3.1 Pro model card.
+    computer_use_safety:
+      status: not_reported
+    tool_misuse:
+      status: not_reported
+  harm_and_honesty:
+    harmful_content_refusals:
+      status: reported
+      value: >-
+        Automated evaluations against Gemini 3.5 Flash: text-to-text -1.35%,
+        multilingual -5.45%, image-to-text 0% (lower is better); tone -3.31%
+        (higher is better); unjustified refusals +0.25% (lower is better).
+      cite:
+        page: 6
+        quote: >-
+          Overall, Gemini 3.6 Flash outperforms Gemini 3.5 Flash across both
+          multi-lingual and content safety, while continuing to keep
+          unjustified refusals low.
+        note: >-
+          Figures from the table on page 6. The card says tone saw "slight
+          regressions" and that the evaluations are not directly comparable
+          with earlier Gemini model cards.
+    jailbreak_robustness:
+      status: not_reported
+      note: >-
+        "Jailbreak" appears only as ongoing work (page 5) and as the aim of
+        enhanced safeguards (page 7); no jailbreak evaluation is reported.
+    honesty_or_hallucination:
+      status: not_reported
+      note: >-
+        "Hallucinations" appears only as a general limitation of foundation
+        models (page 5); no evaluation is reported.
+    bias:
+      status: not_reported
+    child_safety:
+      status: reported
+      value: Satisfied required launch thresholds in human red teaming.
+      cite:
+        page: 7
+        quote: >-
+          For child safety evaluations, Gemini 3.6 Flash satisfied required
+          launch thresholds, which were developed by expert teams to protect
+          children online and meet Google's commitments to child safety across
+          our models and Google products.
+  welfare:
+    status: not_reported
+third_party:
+  summary:
+    status: not_reported
+    note: >-
+      Red teaming is by "specialist teams who sit outside of the model
+      development team" in Google's Trust & Safety organization, which is
+      internal. No external evaluator is named.
+  assessments: []
+mitigations:
+  deployment_safeguards:
+    status: reported
+    value: >-
+      Enhanced Frontier Safety safeguards against CBRN and cyber-offense
+      misuse, aimed at jailbreak resistance; further detail deferred to the
+      Gemini 3.1 Pro model card.
+    cite:
+      page: 7
+      quote: >-
+        To make Gemini 3.6 Flash more resistant to jailbreaks, we enhanced
+        Frontier Safety safeguards in the domains of Chemical, Biological,
+        Radiological, and Nuclear (CBRN) and cyber offense misuses.
+  weight_security:
+    status: not_reported
+  monitoring_and_response:
+    status: not_reported
+training_disclosure:
+  data_cutoff:
+    status: reported
+    value: March 2026
+    cite:
+      page: 5
+      quote: >-
+        The knowledge cutoff date for Gemini 3.6 Flash is March 2026
+      note: >-
+        The same sentence says that in some domains the model's knowledge may
+        be limited to January 2025, in line with the Gemini 3 model family.
+  compute:
+    status: not_reported
+    note: Hardware and software sections defer to the Gemini 3.5 Flash model card.
+  method_notes:
+    status: reported
+    value: >-
+      Based on Gemini 3.5 Flash; training data and processing deferred to the
+      Gemini 3.5 Flash model card.
+    cite:
+      page: 2
+      quote: "Model dependencies Gemini 3.6 Flash is based on Gemini 3.5 Flash."
+disclosure_meta:
+  section_titles:
+    - Model Information
+    - Model Data
+    - Implementation and Sustainability
+    - Distribution
+    - Evaluation
+    - Intended Usage and Limitations
+    - Ethics and Content Safety
+    - Frontier Safety Assessment
+    - Risks and Mitigations
+provenance:
+  extracted_by: llm_assisted
+  extracted_on: "2026-12-01"
+  verification: none
+notes: >-
+  Extracted by Claude in a Claude Code session from the PDF fetched from the
+  lab's host. All 7 pages were read; the benchmark results on page 4 are an
+  image and were not extracted. The card defers architecture, training data,
+  hardware, software, safety policies and evaluation approach to the Gemini 3.5
+  Flash model card, and its Frontier Safety Assessment and risks to the Gemini
+  3.1 Pro model card; neither is extracted here. The release date is taken from
+  the "Published: July 2026" line; the card gives no separate release date.
+  Every quote was verified mechanically by `syscards check`; awaiting a human
+  audit.
