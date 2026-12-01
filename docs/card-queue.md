@@ -47,11 +47,11 @@ resolved from anthropic.com/transparency.
 
 | Order | Document | Lab | Status | Notes |
 |---|---|---|---|---|
-| 1 | Claude Opus 4.8 System Card | Anthropic | url | assets.claude.com/0f0c97ad20d8005706296bd92aa1c27c6b2f4f61.pdf (stub removed; extract from scratch) |
-| 2 | Claude Opus 5 System Card | Anthropic | url | assets.claude.com/ceaf5c7ff2783855203fde8208ec311252dced5b.pdf |
-| 3 | Claude Opus 4.7 System Card | Anthropic | url | assets.claude.com/037f06850df7fbe871e206dad004c3db5fd50340.pdf |
-| 4 | Claude Opus 4.6 System Card | Anthropic | url | assets.claude.com/6a5fa276ac68b9aeb0c8b6af5fa36326e0e166dd.pdf |
-| 5 | Claude Opus 4.5 System Card | Anthropic | url | assets.claude.com/bf10f64990cfda0ba858290be7b8cc6317685f47.pdf |
+| 1 | Claude Opus 4.8 System Card | Anthropic | extracted | `anthropic/claude-opus-4.8/2026-05`; 246 pp, sha256 `0df5d061…` |
+| 2 | Claude Opus 5 System Card | Anthropic | extracted | `anthropic/claude-opus-5/2026-07`; assets.claude.com/ceaf5c7f… (the 2026-08-19 revision; the transparency page's b514064a… link is the unrevised July file), 198 pp, sha256 `0950dae1…` |
+| 3 | Claude Opus 4.7 System Card | Anthropic | extracted | `anthropic/claude-opus-4.7/2026-04`; 232 pp, sha256 `a7729a0e…` |
+| 4 | Claude Opus 4.6 System Card | Anthropic | extracted | `anthropic/claude-opus-4.6/2026-02`; 213 pp, sha256 `4db67c6b…` |
+| 5 | Claude Opus 4.5 System Card | Anthropic | extracted | `anthropic/claude-opus-4.5/2025-11`; 153 pp, sha256 `33be92ef…` |
 | 6 | GPT-5.6 System Card | OpenAI | listed | 2026-07-09 (updated 08-03); deploymentsafety.openai.com/gpt-5-6 |
 | 7 | GPT-5.5 System Card | OpenAI | listed | 2026-04-23 (updated 08-19); deploymentsafety.openai.com/gpt-5-5 |
 | 8 | Gemini 3 Pro Model Card | Google DeepMind | listed | deepmind.google/models/model-cards/gemini-3-pro |
