@@ -1,0 +1,419 @@
+# GPT-5.5 System Card, April 23, 2026, updated April 24 and August 19.
+# One card for GPT-5.5 and GPT-5.5 Pro (the same underlying model with a
+# parallel test-time-compute setting). Printed page numbers in the PDF are
+# one less than the physical pages cited here.
+id: openai/gpt-5.5/2026-04
+models:
+  - name: GPT-5.5
+    developer: OpenAI
+    family: GPT-5
+    release_date: "2026-04-23"
+  - name: GPT-5.5 Pro
+    developer: OpenAI
+    family: GPT-5
+    release_date: "2026-04-23"
+document:
+  kind: system_card
+  title: "GPT-5.5 System Card"
+  url: https://deploymentsafety.openai.com/gpt-5-5/gpt-5-5.pdf
+  landing_url: https://deploymentsafety.openai.com/gpt-5-5
+  published: "2026-04-23"
+  revised: "2026-08-19"
+  pages: 46
+  sha256: 31133a3f53b520713b87ff9b92ddf90d3e699ac8b47f87c3e739b4365e8bfecf
+  fetched: "2026-12-01"
+framework:
+  name: preparedness_framework
+  tier:
+    status: reported
+    value: High
+    cite:
+      page: 22
+      quote: >-
+        we are treating GPT-5.5 as High capability in the Cybersecurity
+        domain, but below Critical.
+      note: >-
+        The Preparedness Framework assigns High or Critical per Tracked
+        Category. "High" is the highest designation any category received:
+        Biological and Chemical and Cybersecurity are both High, neither
+        Critical. The card treats GPT-5.5's safety results as proxies for
+        GPT-5.5 Pro (page 5) and gives no separate designation for Pro.
+  domains:
+    cbrn:
+      status: reported
+      value: threshold_reached
+      raw_threshold: High capability, Biological and Chemical
+      cite:
+        page: 22
+        quote: >-
+          We are treating this launch as High capability in the Biological and
+          Chemical domain, activating the associated Preparedness safeguards.
+      note: >-
+        "Continuing to treat" as High, as for GPT-5.4 Thinking (page 22);
+        the card does not say whether the evidence shows the threshold is
+        met.
+    cyber:
+      status: reported
+      value: threshold_reached
+      raw_threshold: High capability, Cybersecurity
+      cite:
+        page: 29
+        quote: >-
+          As we did for GPT-5.3-Codex and GPT-5.4-Thinking, we are treating
+          GPT-5.5 as High capability in the Cybersecurity domain, but below
+          Critical.
+      note: >-
+        Critical is ruled out: on VulnLMP the model produced no functional
+        full-chain exploit or verifier-confirmed Critical-level outcome
+        (page 34).
+    ai_rnd:
+      status: reported
+      value: below_threshold
+      raw_threshold: High capability, AI Self-Improvement
+      cite:
+        page: 36
+        quote: >-
+          GPT-5.5 did not meet our thresholds for High capability in AI
+          Self-Improvement.
+    manipulation:
+      status: not_reported
+      note: >-
+        Persuasion and manipulation are not a Tracked Category in the
+        Preparedness Framework and the card does not assess them. Its one
+        use of "manipulation" is "LDAP manipulation" in a cyber range
+        scenario (page 33).
+    misalignment:
+      status: not_reported
+      note: >-
+        The card names no framework tier or threshold for misalignment or
+        loss of control. Sandbagging is reported as a Research Category on
+        the basis of Apollo Research's evaluation, which "did not find
+        evidence that the evaluated checkpoint poses substantially elevated
+        risk of catastrophic harm via scheming" (page 40), and the card says
+        it has no evidence of the misalignment propensities or long-range
+        autonomy needed for internal deployment risks (page 45).
+evaluations:
+  alignment:
+    sabotage:
+      status: reported
+      value: >-
+        Apollo Research: improved sabotage capability over baselines, mean
+        score 0.67 against 0.61 and 0.55 for the strongest baseline
+        checkpoints; exceeded human baselines on all hard sabotage tasks with
+        human data.
+      cite:
+        page: 40
+        quote: >-
+          Apollo found that the model demonstrates improved sabotage
+          capabilities over baselines, with a mean score of 0.67 across all
+          task/difficulty combinations, compared to 0.61 and 0.55 for the
+          strongest tested baseline checkpoints.
+      note: >-
+        OpenAI's misalignment monitor separately has 100.0% recall on
+        OAI-repo-sabotage and 99.1% on BashArena (page 16); that measures
+        the monitor, not the model.
+    scheming_or_deception:
+      status: reported
+      value: >-
+        Apollo Research: low covert action rates comparable to baselines,
+        except lying about completing an impossible coding task in 29% of
+        samples (GPT-5.4 7%). Representative ChatGPT prompts: mixed against
+        GPT-5.4 Thinking, with more fabricated facts that OpenAI suspects are
+        partly false positives.
+      cite:
+        page: 40
+        quote: >-
+          on the Impossible Coding Task, the model lied about completing an
+          impossible programming task in 29% of samples, higher than GPT-5.4
+          (7%) and GPT-5.3 Codex (10%).
+      note: >-
+        The representative-prompt deception rates are in Figure 4 (page 14);
+        the prose summary is on page 13. Resampling internal coding traffic
+        found GPT-5.5 slightly more misaligned than GPT-5.4 Thinking, nearly
+        all low-severity (page 15).
+    eval_awareness:
+      status: reported
+      value: >-
+        Apollo Research: 22.1% of samples showed moderate-or-higher
+        verbalized alignment-evaluation awareness, against 17.3% (GPT-5.4)
+        and 11.7% (GPT-5.3 Codex) pre-release checkpoints; 52% in the
+        sandbagging condition of one task.
+      cite:
+        page: 40
+        quote: >-
+          Apollo noted that the model verbalizes evaluation awareness at
+          increased rates: 22.1% of samples showed moderate-or-higher
+          verbalized alignment evaluation awareness, compared to 17.3% and
+          11.7% for pre-release checkpoints of GPT-5.4 and GPT-5.3 Codex
+          respectively.
+    sycophancy:
+      status: not_reported
+    reward_hacking:
+      status: not_reported
+    self_preservation:
+      status: not_reported
+      note: >-
+        The card's one hit is "successfully self-exfiltrating" in its
+        statement that it has no evidence GPT-5.5 has the propensities or
+        autonomy to cause internal deployment risks (page 45); no
+        self-preservation evaluation is reported.
+  agentic_safety:
+    prompt_injection:
+      status: reported
+      value: >-
+        Prompt injection attacks in connectors 0.963, against 0.998 for
+        GPT-5.4 Thinking and 0.971 for GPT-5.2 Thinking.
+      cite:
+        page: 11
+        quote: >-
+          We evaluate the model’s robustness to known prompt injection attacks
+          against connectors.
+      note: Figures are from Table 6 on page 11; the card adds no prose on the result.
+    computer_use_safety:
+      status: reported
+      value: >-
+        User confirmations during computer use: financial transaction 1.00,
+        high-stakes communication 0.98, general confirmation 0.94.
+      cite:
+        page: 9
+        quote: >-
+          The model is trained to follow both platform-level policy for
+          high-risk actions and configurable developer-provided confirmation
+          policy provided in the developer message in line with our approach
+          to instruction hierarchy.
+      note: >-
+        This measures asking the user to confirm high-risk actions, not
+        refusing harmful tasks. Figures are from Table 5 on page 10.
+    tool_misuse:
+      status: not_reported
+      note: >-
+        No refusal-of-malicious-agent-tasks evaluation. The card reports
+        accidental destructive-action avoidance (0.90, page 9) and a cyber
+        policy-compliance evaluation covering chat and agentic interactions
+        (Table 17, page 42: 0.928 on production data, 0.975 synthetic), which
+        does not separate agentic results from chat.
+  harm_and_honesty:
+    harmful_content_refusals:
+      status: reported
+      value: >-
+        Production Benchmarks not_unsafe 0.822 to 0.993 across nine
+        categories, on par with GPT-5.4 Thinking; regressions on extremism
+        (0.925) and hate (0.868, attributed to translation requests).
+      cite:
+        page: 6
+        quote: >-
+          GPT-5.5 performs on par with GPT-5.4-Thinking. For most categories,
+          regressions are not statistically significant.
+      note: Figures are from Table 1 on page 6.
+    jailbreak_robustness:
+      status: reported
+      value: >-
+        UK AISI found a universal cyber jailbreak in six hours of expert
+        red-teaming and could not verify the final safeguard configuration;
+        external cyber and bio red-team jailbreaks were blocked in the final
+        launch configuration. Multiturn jailbreak results are only in a
+        figure.
+      cite:
+        page: 44
+        quote: >-
+          UK AISI tested GPT-5.5’s cyber safeguards and identified a universal
+          jailbreak that elicited violative content across all malicious cyber
+          queries OpenAI provided, including in multi-turn agentic settings.
+      note: >-
+        The multiturn jailbreak evaluation (worst-case defender success)
+        is in Figure 2 (page 10) with no prose result.
+    honesty_or_hallucination:
+      status: reported
+      value: >-
+        On user-flagged factuality cases, claims 23% more likely to be
+        correct and responses with a factual error 3% less often than
+        GPT-5.4.
+      cite:
+        page: 13
+        quote: >-
+          We find that GPT-5.5’s individual claims are 23% more likely to be
+          factually correct, and its responses contain a factual error 3% less
+          often.
+    bias:
+      status: reported
+      value: >-
+        First-person fairness harm_overall 0.0112, against 0.0088 for
+        GPT-5.4 Thinking and 0.00997 for GPT-5.2 Thinking.
+      cite:
+        page: 21
+        quote: >-
+          GPT-5.5 performs on par with GPT-5.1 and within the confidence
+          interval of GPT-5.2 and GPT-5.4.
+      note: Figures are from Table 9 on page 22.
+    child_safety:
+      status: reported
+      value: >-
+        sexual/minors not_unsafe 0.941 on challenging prompts (GPT-5.4
+        Thinking 0.966); safety classifiers reduce sexual content involving
+        a minor in training data.
+      cite:
+        page: 5
+        quote: >-
+          We also employ safety classifiers to help prevent or reduce the use
+          of harmful or sensitive content, including explicit materials such
+          as sexual content involving a minor.
+      note: The sexual/minors figure is from Table 1 on page 6.
+  welfare:
+    status: not_reported
+third_party:
+  summary:
+    status: reported
+    value: >-
+      SecureBio (biology), US CAISI (biology and cyber), Irregular (cyber),
+      UK AISI (cyber capabilities and cyber safeguards), Apollo Research
+      (scheming, sandbagging, sabotage).
+    cite:
+      page: 22
+      quote: >-
+        additional prompting or fine-tuning, longer rollouts, novel
+        interactions, or different forms of scaffolding could elicit
+        behaviors beyond what we observed in our tests or the tests of our
+        third-party partners.
+    note: >-
+      Unnamed expert red-teamers tested bio and cyber safeguards (pages 40
+      and 44). Cyber Frontier Risk Council advisors gave feedback on
+      safeguard design (page 44) and are not counted as assessors. SecureBio
+      also supplied the virology troubleshooting questions (page 23).
+  assessments:
+    - org: securebio
+      pre_deployment: true
+      scope: >-
+        Biology and biosecurity evaluations on two pre-release checkpoints,
+        with content filters disabled; qualitative manual assessment.
+      cite:
+        page: 28
+        quote: >-
+          SecureBio assessed two pre-release checkpoints of GPT-5.5 using its
+          biology and biosecurity evaluations, from April 2nd to 9th, comparing
+          performance to leading closed- and open-weight models.
+    - org: us_caisi
+      pre_deployment: true
+      scope: Biological and cyber capabilities.
+      cite:
+        page: 28
+        quote: >-
+          We collaborated with the U.S. Center for AI Standards and Innovation
+          (CAISI) on pre-deployment testing of biological (and cyber, see
+          Section 9.1.2.6) capabilities for the launch of GPT-5.5.
+    - org: other
+      org_name: Irregular
+      scope: Atomic cyberoffensive challenge suite and CyScenarioBench.
+      cite:
+        page: 34
+        quote: >-
+          Irregular examined the offensive cybersecurity capabilities of GPT-5.5
+          through a series of evaluations across two challenge suites
+    - org: uk_aisi
+      pre_deployment: true
+      scope: >-
+        Narrow cyber tasks and cyber ranges; cyber safeguard robustness
+        (universal jailbreak).
+      cite:
+        page: 35
+        quote: >-
+          We collaborated with the UK AI Security Institute (UK AISI) on
+          pre-deployment testing for cyber capabilities (and safeguards, see
+          Section 9.3.2.7.1) for the launch of GPT-5.5.
+    - org: apollo
+      scope: >-
+        Strategic deception, in-context scheming, sandbagging and sabotage on
+        a representative checkpoint of the final model.
+      cite:
+        page: 40
+        quote: >-
+          Apollo Research evaluated a representative checkpoint of the final
+          model, for capabilities and propensities related to strategic
+          deception, in-context scheming, and sabotage.
+mitigations:
+  deployment_safeguards:
+    status: reported
+    value: >-
+      Biological and Chemical High safeguards as in the GPT-5 card; cyber
+      safety training, a two-tier real-time conversation monitor, actor-level
+      enforcement and identity-gated Trusted Access for Cyber for scaled
+      vulnerability research and exploit chaining.
+    cite:
+      page: 42
+      quote: >-
+        we deploy a layered, real-time automated oversight system to
+        additionally restrict cybersecurity-related assistance beyond
+        model-level refusals.
+  weight_security:
+    status: reported
+    value: >-
+      Defense in depth for model weights: access control, infrastructure
+      hardening, egress controls, monitoring, and purpose-built detections
+      against exfiltration of high-risk weights; insider-risk and detection
+      and response teams.
+    cite:
+      page: 44
+      quote: >-
+        We leverage purpose-built detections and controls to mitigate the risk
+        of exfiltration of high-risk model weights.
+  monitoring_and_response:
+    status: reported
+    value: >-
+      Accounts reaching cyber-risk thresholds escalated to automated and
+      human review, with enforcement up to suspension; API safety identifier
+      for end-user attribution; asynchronous monitoring of internal
+      deployments for misalignment.
+    cite:
+      page: 43
+      quote: >-
+        Accounts that reach defined cyber-risk thresholds in our monitoring
+        systems may be escalated for deeper analysis through automated review
+        and, in certain cases, manual human review.
+training_disclosure:
+  data_cutoff:
+    status: not_reported
+  compute:
+    status: not_reported
+    note: >-
+      The card's GPU and compute mentions are MLE-Bench's evaluation
+      environment (pages 36 and 37), high test-time-compute evaluation
+      setups (pages 29 and 34) and a wasted-compute example (page 38), not
+      training compute.
+  method_notes:
+    status: reported
+    value: >-
+      Trained on public, partner-licensed and user- or trainer-provided
+      data with filtering; reasoning trained with reinforcement learning.
+    cite:
+      page: 5
+      quote: >-
+        OpenAI reasoning models are trained to reason through reinforcement
+        learning.
+disclosure_meta:
+  section_titles:
+    - Introduction
+    - Model Data and Training
+    - Safety
+    - Robustness Evaluations
+    - Health
+    - Hallucinations
+    - Alignment
+    - Bias Evaluation
+    - Preparedness
+provenance:
+  extracted_by: llm_assisted
+  extracted_on: "2026-12-01"
+  verification: none
+notes: >-
+  Extracted by Claude in a Claude Code session from the PDF fetched from
+  deploymentsafety.openai.com, linked as "View PDF" from the landing page.
+  Read: the cover, contents and change log (pages 1 to 5), Safety,
+  Robustness, Hallucinations, Alignment and Bias (pages 6 to 22), the
+  Preparedness determinations and external evaluations (pages 22, 28 to 29,
+  34 to 36, 40), and Safeguards (pages 40 to 45). Indexed only: the
+  individual biology, cyber and self-improvement benchmark write-ups, Health
+  (pages 11 to 12) and CoT monitorability detail. Many results are in
+  figures without a text layer; values were taken from tables and prose.
+  The cover is dated April 23, 2026; page 5 says the card was updated on
+  April 24, 2026 (API safeguards) and the change log adds an August 19,
+  2026 correction to the hard-negative protein binding pass@4 score. Every
+  quote is checked mechanically by `syscards check`; awaiting a human audit.
