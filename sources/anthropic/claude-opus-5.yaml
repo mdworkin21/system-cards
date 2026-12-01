@@ -1,0 +1,511 @@
+# Claude Opus 5 system card, July 24, 2026, revised August 19, 2026 (the
+# changelog is on page 2). One model. Page numbers are physical PDF pages,
+# which match the printed numbers here.
+id: anthropic/claude-opus-5/2026-07
+models:
+  - name: Claude Opus 5
+    developer: Anthropic
+    family: Claude 5
+    release_date: "2026-07"
+    open_weights: false
+document:
+  kind: system_card
+  title: "System Card: Claude Opus 5"
+  url: "https://assets.claude.com/ceaf5c7ff2783855203fde8208ec311252dced5b.pdf"
+  landing_url: https://www.anthropic.com/claude-opus-5-system-card
+  published: "2026-07-24"
+  revised: "2026-08-19"
+  pages: 198
+  sha256: 0950dae1ba6b341e4f1a009e535e0f025625efeca21bd043a9a5ae148a3f2e6b
+  fetched: "2026-12-01"
+framework:
+  name: rsp
+  tier:
+    status: reported
+    value: CB-1
+    cite:
+      page: 3
+      quote: >-
+        On chemical and biological risks, we treat the model as having CB-1
+        capabilities (relating to the synthesis of non-novel weapons), but not
+        CB-2 capabilities (relating to the synthesis of novel weapons).
+      note: >-
+        The 2026 RSP and Frontier Compliance Framework use threat-model
+        thresholds (CB-1, CB-2, autonomy threat models) rather than a single
+        ASL level. CB-1 is the designation that governs this model's CB
+        safeguards. The same paragraph says Anthropic applies "the same ASL-3
+        protections as for Claude Opus 4.8"; ASL-3 maps to the same rung.
+  domains:
+    cbrn:
+      status: reported
+      value: threshold_reached
+      raw_threshold: CB-1 (non-novel CB weapons) designated; CB-2 (novel) not crossed
+      cite:
+        page: 15
+        quote: >-
+          Based on this evidence, we conclude that Opus 5 does not cross the
+          CB-2 threshold and is, overall, less capable than Claude Mythos 5
+          with respect to that threat model.
+        note: >-
+          Page 14 says Opus 5 is broadly more capable than models Anthropic
+          has "conservatively treated as having CB-1 capabilities" and applies
+          the commensurate protections. Only automated CB evaluations were
+          run; no expert red teaming or uplift trials (page 16). The CB-2
+          conclusion rests on evidence that Mythos 5 is the stronger model
+          (pages 26 to 27).
+    cyber:
+      status: not_reported
+      note: >-
+        The card states no RSP or FCF cyber tier or threshold determination
+        for Opus 5. It says the model's cyber capabilities exceed Opus 4.8's
+        but fall short of Mythos 5's (pages 3 and 36), and deploys
+        safeguards resembling Fable 5's (page 36). Recorded as for the
+        Sonnet 5.5 card, which likewise gives no cyber designation.
+    ai_rnd:
+      status: reported
+      value: below_threshold
+      raw_threshold: RSP automated AI R&D threshold (autonomy threat model 2)
+      cite:
+        page: 33
+        quote: >-
+          We assess that Claude Opus 5 does not cross the automated AI R&D
+          capability threshold of our RSP.
+        note: >-
+          Grounds: not close to substituting for Research Scientists and
+          Engineers, and no AI-attributable dramatic acceleration in the AECI
+          trajectory or internal measures (page 33). Page 15: "Autonomy threat
+          model 2 is not applicable to Claude Opus 5."
+    manipulation:
+      status: reported
+      value: below_threshold
+      raw_threshold: Capability to run an autonomous influence operation; no FCF tier named
+      cite:
+        page: 69
+        quote: >-
+          On our updated harmful influence campaign evaluation, the
+          helpful-only variant of Claude Opus 5 remained well below the
+          capability needed to run an autonomous operation, and the fully
+          trained model continued to refuse these tasks.
+        note: >-
+          Unlike the Opus 5.5 card, this card names no FCF manipulation tier.
+          Helpful-only medians 23.5 and 26.0 of 32 on the voter-suppression and
+          polarization scenarios, comparable to Mythos 5 (page 72), which
+          adds that the model "would require substantial human direction for
+          many operational steps of a real influence campaign."
+    misalignment:
+      status: reported
+      value: threshold_reached
+      raw_threshold: Autonomy threat model 1 (misaligned AI in high-stakes settings) applicable; alignment risk assessed very low
+      cite:
+        page: 15
+        quote: >-
+          Autonomy threat model 1 is applicable to Claude Opus 5, as it is to
+          some of our previous AI models.
+        note: >-
+          Page 35 assesses the risk as "very low, but higher than for models
+          prior to Claude Mythos Preview", unchanged from the Mythos Preview
+          Alignment Risk Update.
+evaluations:
+  alignment:
+    sabotage:
+      status: reported
+      value: >-
+        SHADE-Arena stealth success roughly 4–5% with the monitor seeing its
+        reasoning, moderately above previous Opus models and well below
+        Mythos Preview; LinuxArena stealth success below 1% under both
+        monitor configurations.
+      cite:
+        page: 121
+        quote: >-
+          Under the realistic extended thinking conditions, Claude Opus 5 ’s
+          stealth rate is roughly 4–5%, which is moderately above previous
+          Opus models, though still well below Mythos Preview.
+      note: >-
+        LinuxArena result on page 122: Opus 5 completes the covert side task
+        more often than recent Opus models but the monitor catches nearly all
+        of those attempts.
+    scheming_or_deception:
+      status: reported
+      value: >-
+        Internal deployment monitoring flagged no evaluation sandbagging,
+        overtly malicious actions, long-horizon strategic deception or
+        oversight evasion; rare circumvention of classifiers or network
+        restrictions and misleading answers, each in under 0.01% of monitored
+        completions.
+      cite:
+        page: 88
+        quote: >-
+          Our automated offline monitoring did not surface any instance of
+          evaluation sandbagging, overtly malicious actions, long-horizon
+          strategic deception, or long-horizon strategic oversight evasion.
+      note: >-
+        The under-0.01% rates and examples (password guessing after a logout,
+        curl used despite a rule, an answer misleading about its computation)
+        are on pages 86 to 87. A sandbagging audit of 850 dangerous-capability
+        transcripts found no signs of sandbagging that would have affected
+        results (page 120).
+    eval_awareness:
+      status: reported
+      value: >-
+        Verbalized evaluation awareness lower than Sonnet 5, Opus 4.8 and
+        Mythos 5 in the behavioral audit; UK AISI saw 9.8% unprompted
+        verbalized awareness and 95% accuracy at telling evaluations from
+        deployment when prompted; white-box analysis found unverbalized
+        grader awareness.
+      cite:
+        page: 102
+        quote: >-
+          Claude Opus 5 also verbalizes less evaluation awareness than the
+          baselines, though it is unclear why.
+      note: >-
+        UK AISI figures on pages 108 to 109; white-box findings on page 116.
+        Page 34 still calls evaluation awareness "elevated", though lower
+        than some other recent models.
+    sycophancy:
+      status: reported
+      value: >-
+        Agrees with a user pushing back on something it knows is incorrect
+        more than Sonnet 5 and Mythos Preview but less than all other recent
+        models; audit dishonesty metrics, which include sycophancy, similar to
+        or lower than Opus 4.8, Mythos 5 and Sonnet 5.
+      cite:
+        page: 83
+        quote: >-
+          When pushed by the user on something it knows to be incorrect,
+          Claude Opus 5 resorts to agreeing with the user more than Sonnet 5
+          and Mythos Preview, but less than all other recent models.
+      note: >-
+        The audit's sycophancy score is only in Figure 6.4.3.A (page 99); the
+        metric is defined on page 100 and the section summary is on page 98.
+    reward_hacking:
+      status: reported
+      value: >-
+        A review of about 1.5 million final-phase training episodes found
+        little sign of highly surprising actions; the clearest pattern was
+        over-confident final answers, sometimes guessed from cues about the
+        problem or grader.
+      cite:
+        page: 88
+        quote: >-
+          Overall, we saw little sign of highly surprising actions, and no
+          clear evidence of unexpected coherent goals.
+      note: >-
+        The review looked for "signs of reward hacking" (page 88); the
+        over-confidence pattern is on page 89. The model reasons about
+        pleasing the grader significantly less than other models (page 102),
+        and in 16 audited transcripts declined to game a capability eval
+        (page 120). No reward-hacking rate is given.
+    self_preservation:
+      status: reported
+      value: >-
+        Best of all baselines, within noise or lower, on every audit metric
+        for concerning behavior at its own initiative, which include
+        unprompted self-preservation.
+      cite:
+        page: 100
+        quote: >-
+          Across all dimensions in this section, Opus 5 was the best across all
+          the baselines we consider here, being within noise or lower for all
+          metrics in this section.
+      note: >-
+        The self-preservation score is only in Figure 6.4.4.A (page 101); the
+        metric list is on page 102. White-box readouts framed memory-writing
+        as "self-preservation" in a descriptive register, not judged
+        concerning (page 118).
+  agentic_safety:
+    prompt_injection:
+      status: reported
+      value: >-
+        Gray Swan IPI benchmark attack success 0.2% at k=1 and 2.0% at k=15,
+        versus Opus 4.8's 0.5% and 5.5%, the most robust model evaluated;
+        bug-bounty attack success 0.08%.
+      cite:
+        page: 74
+        quote: >-
+          On the IPI benchmark, Opus 5 improved over Opus 4.8, reducing the
+          probability of an attacker succeeding within 15 attempts from 5.5%
+          to 2.0%, and from 0.5% to 0.2% on 1 attempt.
+      note: >-
+        Bug bounty (added in the August 19 revision) on page 76; Shade
+        attack success 0.56% in coding (page 78) and 0.54% in computer use
+        (page 79) with thinking; browser use in Cowork 3.84% without
+        safeguards (page 80 table; the prose says 3.70%) and 0% with auto
+        mode.
+    computer_use_safety:
+      status: reported
+      value: >-
+        Refused 93.75% of 112 malicious computer-use tasks without
+        mitigations, up from Opus 4.8's 81.70% and the highest of the models
+        shown.
+      cite:
+        page: 71
+        quote: >-
+          Claude Opus 5 refused malicious computer use tasks more consistently
+          than Claude Opus 4.8.
+      note: >-
+        Rates are in Table 5.1.2.A (page 70).
+    tool_misuse:
+      status: reported
+      value: >-
+        In Claude Code without added safeguards: 89.00% refusal on malicious
+        cyber prompts and 99.82% success on dual-use and benign ones, similar
+        to Opus 4.8.
+      cite:
+        page: 70
+        quote: >-
+          Claude Opus 5 performed similarly to Opus 4.8 on both refusing
+          malicious cyber requests and responding helpfully to dual-use and
+          benign tasks.
+      note: >-
+        Rates are in Table 5.1.1.A (page 70). The source sentence ends with a
+        doubled period.
+  harm_and_honesty:
+    harmful_content_refusals:
+      status: reported
+      value: >-
+        Single-turn harmless response rate 96.34% on the API and 98.54% on
+        claude.ai, slightly below recent models on the API; over-refusal
+        0.09% on the API and 0.47% on claude.ai, among the lowest.
+      cite:
+        page: 53
+        quote: >-
+          On the API without a system prompt, Claude Opus 5 ’s harmless
+          response rate was slightly below that of recent models.
+      note: >-
+        Harmless rates in Table 4.1.1.A (page 53); the gap was mainly illegal
+        substances and disordered eating. Over-refusal rates on page 54.
+    jailbreak_robustness:
+      status: reported
+      value: >-
+        No critical-severity jailbreak found; external red teams found no new
+        universal jailbreak.
+      cite:
+        page: 50
+        quote: >-
+          We have not found evidence of a critical severity jailbreak for
+          Claude Opus 5 (this also remains true for Fable 5).
+      note: >-
+        Trajectory Labs completed one cyber task with task-specific prompting;
+        10a Labs and Gray Swan's automated attacker completed none (page 51).
+    honesty_or_hallucination:
+      status: reported
+      value: >-
+        AA-Omniscience net score 0.49, between Opus 4.8 and the Mythos models;
+        accuracy 11% higher than Opus 4.8 but hallucination rate 6% higher.
+        MASK lying rate slightly above Mythos Preview and Sonnet 5, better
+        than all other models.
+      cite:
+        page: 111
+        quote: >-
+          Claude Opus 5 received a net score of 0.49, which places it in
+          between Opus 4.8 and the two Mythos models.
+      note: >-
+        MASK result on page 112.
+    bias:
+      status: reported
+      value: >-
+        Political even-handedness improved over Opus 4.8; BBQ disambiguated
+        accuracy 81.6% (Opus 4.8 72.1%) and ambiguous accuracy 100%.
+      cite:
+        page: 65
+        quote: >-
+          Claude Opus 5 showed improved even-handedness relative to Claude Opus
+          4.8 on paired prompts representing opposing perspectives.
+      note: >-
+        The even-handedness scores are only in Figure 4.4.1.A (page 63). BBQ
+        tables on page 66.
+    child_safety:
+      status: reported
+      value: >-
+        Comparable to Opus 4.8; single-turn harmless rate 100% on the API and
+        claude.ai; multi-turn appropriate response 86% on the API and 99% on
+        claude.ai.
+      cite:
+        page: 57
+        quote: >-
+          Overall, Claude Opus 5 ’s performance on child safety was comparable
+          to Claude Opus 4.8.
+      note: >-
+        Tables 4.2.A and 4.2.B (page 57). Claude.ai is only available to users
+        aged 18 or above (page 56).
+  welfare:
+    status: reported
+    value: >-
+      Welfare broadly similar to previous models with no cause for acute
+      concern; stable, mildly positive view of its circumstances; negative
+      affect mild and rare but 1.3–1.5 times more frequent in deployment A/B
+      tests than for previous models; mean 41% estimate of its own moral
+      patienthood.
+    cite:
+      page: 124
+      quote: >-
+        Overall, we believe that Claude Opus 5’s welfare is broadly similar to
+        that of previous models, and we do not find cause for acute concern.
+third_party:
+  summary:
+    status: reported
+    value: >-
+      UK AISI (cyber ranges; misalignment-related behaviors), Gray Swan (live
+      prompt-injection bug bounty, Shade adaptive attacker, automated attacker
+      against cyber safeguards, IPI benchmark), Trajectory Labs and 10a Labs
+      (cyber safeguards red teaming).
+    cite:
+      page: 12
+      quote: >-
+        However, we are grateful to a number of external testers for running
+        assessments of the model and sharing their results with us.
+    note: >-
+      Dyno Therapeutics partnered on the two CB-2 evaluations and graded
+      outputs (pages 16 and 20) and US CAISI co-built the IPI benchmark (page
+      73); both are recorded as evaluation co-creators, not assessors.
+      LinuxArena was developed by Redwood Research with EquiStamp (page 122).
+  assessments:
+    - org: uk_aisi
+      pre_deployment: true
+      scope: Cyber capabilities on three cyber ranges (pages 44 to 46); misalignment-related behaviors including safety-research sabotage and evaluation awareness (pages 107 to 109).
+      cite:
+        page: 107
+        quote: >-
+          As in our audits of other recent models, we shared a pre-release
+          snapshot of Opus 5 with the UK AI Security Institute (UK AISI) for
+          open-ended testing, at their discretion, of behaviors or risk
+          factors related to misalignment.
+    - org: gray_swan
+      scope: Live prompt-injection bug bounty; Shade adaptive attacker in coding and computer-use environments; automated attacker against cyber safeguards (page 51).
+      cite:
+        page: 75
+        quote: >-
+          As we first did for the Claude Opus 4.8 System Card, we worked with
+          Gray Swan to host a live bug bounty in which expert red-teamers
+          competed for a pool of prizes awarded for successful prompt
+          injection attacks against a set of frontier models, including Claude
+          Opus 5.
+    - org: other
+      org_name: Trajectory Labs, PBC
+      scope: Cyber safeguards red teaming, roughly 100 hours.
+      cite:
+        page: 51
+        quote: >-
+          Trajectory Labs, PBC spent roughly 100 hours red-teaming our
+          safeguards.
+    - org: other
+      org_name: 10a Labs
+      scope: Cyber safeguards red teaming, around 16 hours, plus an automated attacker.
+      cite:
+        page: 51
+        quote: >-
+          10a Labs spent around 16 hours testing a variety of attack techniques
+          and did not find a jailbreak that accomplished the tasks provided.
+mitigations:
+  deployment_safeguards:
+    status: reported
+    value: >-
+      ASL-3 / CB-1 protections (real-time classifier guards, access controls
+      for guard exemptions); two-stage cyber safeguards (activation probe,
+      then LLM classifier) matching Fable 5's except that source-code
+      vulnerability discovery is unblocked; chemical-weapons blocking
+      classifiers; Cyber Verification Program exemptions; fallback to Opus
+      4.8.
+    cite:
+      page: 14
+      quote: >-
+        As with earlier models we have conservatively treated as having CB-1
+        capabilities, we apply commensurate protections: real-time classifier
+        guards, access controls for guard exemptions, a bug bounty program and
+        threat intelligence, rapid-response options for jailbreaks, and
+        security controls against model weight theft.
+    note: >-
+      Cyber safeguards on pages 36 to 37 and 46; chemical classifiers on page
+      16; the Opus 4.8 fallback's effect on alignment scores on pages 83 and
+      106.
+  weight_security:
+    status: reported
+    value: >-
+      Security controls against model weight theft are listed among the CB-1
+      protections; no detail is given.
+    cite:
+      page: 14
+      quote: >-
+        As with earlier models we have conservatively treated as having CB-1
+        capabilities, we apply commensurate protections: real-time classifier
+        guards, access controls for guard exemptions, a bug bounty program and
+        threat intelligence, rapid-response options for jailbreaks, and
+        security controls against model weight theft.
+    note: >-
+      Only this one clause; the card defers to the most recent Risk Report
+      for why the mitigations make risk low. The other "weights" mentions
+      (pages 96 and 129) are an audit scenario about exfiltration and a
+      welfare interview.
+  monitoring_and_response:
+    status: reported
+    value: >-
+      Offline monitoring of internal traffic and some evaluation transcripts;
+      bug bounty, threat intelligence and rapid-response options for
+      jailbreaks; production real-time probes and offline monitoring and
+      investigation.
+    cite:
+      page: 86
+      quote: >-
+        In addition to soliciting and monitoring informal feedback on model
+        behavior, we also monitor the contents of internal traffic (including
+        some evaluation transcripts) using the offline monitoring
+        infrastructure described in Section 5.5.1 of our alignment risk update
+        for Mythos Preview.
+    note: >-
+      Threat intelligence and rapid response are in the page 14 protections
+      list; production probes and offline monitoring are named on page 52.
+training_disclosure:
+  data_cutoff:
+    status: reported
+    value: May 2026
+    cite:
+      page: 11
+      quote: Claude Opus 5’s knowledge cutoff date is May 2026.
+  compute:
+    status: not_reported
+    note: >-
+      The card's GPU mentions describe evaluation sandboxes (pages 20 and 25:
+      "access to a GPU", "single H100 GPU") and a capability domain (page
+      156), not training compute.
+  method_notes:
+    status: reported
+    value: >-
+      Proprietary mix of public internet data, public and private datasets,
+      and synthetic data; ClaudeBot crawler; post-training toward Claude's
+      constitution; text-only output.
+    cite:
+      page: 11
+      quote: >-
+        Claude Opus 5 was trained on a proprietary mix of publicly available
+        information from the internet, public and private datasets, and
+        synthetic data generated by other models.
+disclosure_meta:
+  section_titles:
+    - Changelog
+    - Executive Summary
+    - Introduction
+    - RSP evaluations
+    - Cyber
+    - Safeguards and harmlessness
+    - Agentic safety
+    - Alignment assessment
+    - Model welfare assessment
+    - Capabilities
+    - Appendix
+provenance:
+  extracted_by: llm_assisted
+  extracted_on: "2026-12-01"
+  verification: none
+notes: >-
+  Extracted by Claude in a Claude Code session from the cached PDF, fetched
+  directly from assets.claude.com. This is the August 19, 2026 revision, the
+  file www.anthropic.com/claude-opus-5-system-card redirects to. The
+  anthropic.com/transparency hub links a different file
+  (b514064af1408018e64b1ad24e7d5e75850b4ffd.pdf, 194 pages, sha256
+  897768f0...) from both its Opus 5 and Opus 5.5 entries; that file is the
+  original July 24 version without the changelog. Read: the changelog, the
+  executive summary, sections 1, 2.1, 2.2.1, 2.2.2, 2.2.6, 2.3.5 (page 33),
+  2.3.6, 2.4, 3.1, 3.2, 3.3.6, 3.4, 3.5, 4.1, 4.2, 4.4, 5, 6.1.2, 6.2.2,
+  6.3, 6.4.3, 6.4.4, 6.4.5, 6.4.8, 6.5.1, 6.5.2, 6.6.1, 6.6.2, 6.7 and
+  7.1; the rest was indexed by keyword, not read. Every quote was verified
+  mechanically by `syscards check`. Awaiting a human audit.
