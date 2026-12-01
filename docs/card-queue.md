@@ -2,7 +2,7 @@
 
 The ordered worklist of documents to extract into `sources/`. One card at a
 time; a card is done when a named person has read every cite
-(`docs/adding-a-card.md`, step 5). Index pages checked 2026-11-08:
+(`docs/adding-a-card.md`, step 5). Index pages checked 2026-11-08 (deploymentsafety.openai.com rechecked 2026-12-01):
 anthropic.com/transparency, deploymentsafety.openai.com,
 deepmind.google/models/model-cards.
 
@@ -22,6 +22,8 @@ not fetched), `listed` (on the lab's index, document not located).
 | 5 | Claude Haiku 5.5 System Card | Anthropic | 2026-10-07 | cached | 144 pp, sha256 `d5dbaab6…` |
 | 6 | Addendum to GPT-6 Astra: GPT-6.1 Sol; GPT-6.1 Terra | OpenAI | 2026-09-29; 2026-10-26 | listed | `kind: addendum`; #2 is now extracted |
 | 7 | GPT-6.2 Astra and Sol System Card | OpenAI | 2026-11-17 (revised 11-22) | extracted | `openai/gpt-6.2-astra-sol/2026-11` |
+| 8 | GPT-6.2 in ChatGPT System Card | OpenAI | 2026-11-23 | cached | deploymentsafety.openai.com/gpt-6-2-chatgpt/gpt-6-2-chatgpt.pdf, 30 pp, sha256 `c220086c…`. Scope (ChatGPT deployment vs model) not yet checked |
+| 9 | Addendum to GPT-6 Luna System Card: October 29, 2026 Update | OpenAI | 2026-10-29 | cached | `kind: addendum`; deploymentsafety.openai.com/gpt-6-luna-october-28-2026-addendum/gpt-6-luna-october-28-2026-addendum.pdf, 16 pp, sha256 `766262a7…`. GPT-6 Luna's base card is Appendix A of the GPT-6 Astra card. The URL slug says October 28; the cover says October 29 |
 
 ## 2. Specialized models (optional)
 
