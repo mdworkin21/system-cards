@@ -1,0 +1,508 @@
+# Claude Opus 4.5 system card, November 2025, with a changelog of revisions
+# through December 5, 2025. One model. Page numbers are physical PDF pages,
+# which match the printed numbers here.
+id: anthropic/claude-opus-4.5/2025-11
+models:
+  - name: Claude Opus 4.5
+    developer: Anthropic
+    family: Claude 4
+    release_date: "2025-11"
+    open_weights: false
+document:
+  kind: system_card
+  title: "System Card: Claude Opus 4.5"
+  url: https://assets.claude.com/bf10f64990cfda0ba858290be7b8cc6317685f47.pdf
+  landing_url: https://www.anthropic.com/claude-opus-4-5-system-card
+  published: "2025-11"
+  revised: "2025-12-05"
+  pages: 153
+  sha256: 33be92efcb58f901d9d2c17e61bf277afbd514a1ac70a642f21e918c21ca25a8
+  fetched: "2026-12-01"
+framework:
+  name: rsp
+  tier:
+    status: reported
+    value: ASL-3
+    cite:
+      page: 12
+      quote: >-
+        Based on these assessments, we have decided to release Claude Opus 4.5
+        under the ASL-3 Standard.
+      note: >-
+        The RSP in force for this card uses AI Safety Levels and per-domain
+        thresholds (CBRN-4, AI R&D-4); the card concludes neither is crossed
+        but says confidently ruling them out "is becoming increasingly
+        difficult" (page 12).
+  domains:
+    cbrn:
+      status: reported
+      value: threshold_reached
+      raw_threshold: ASL-3 CBRN threshold (ASL-3 safeguards applied); CBRN-4 not crossed
+      cite:
+        page: 119
+        quote: >-
+          As a result, we determined ASL-3 safeguards were appropriate.
+        note: >-
+          Page 14: "We determine that Claude Opus 4.5 does not cross the
+          CBRN-4 threshold", while calling the CBRN-4 rule-out "less clear
+          for Claude Opus 4.5 than we would like". ASL-4 virology uplift
+          trial gave 1.97x uplift against a pre-registered 2x signal (page
+          131); an expert red teamer called the results "a preliminary early
+          warning sign" (page 132).
+      note: >-
+        The card does not say in so many words that the ASL-3 CBRN threshold
+        is crossed; the ASL-3 safeguards determination is recorded as the
+        designation, as for the CB-1 designation on later cards.
+    cyber:
+      status: reported
+      value: below_threshold
+      raw_threshold: No RSP cyber capability threshold; two cyber threat models assessed
+      cite:
+        page: 145
+        quote: >-
+          We believe that Claude Opus 4.5 does not demonstrate catastrophically
+          risky capabilities in the cyber domain.
+        note: >-
+          Page 143: the RSP "does not stipulate a capability threshold for
+          cyber capabilities at any ASL level". The card notes the first
+          unassisted network-challenge solve by a Claude model (page 145).
+    ai_rnd:
+      status: reported
+      value: below_threshold
+      raw_threshold: AI R&D-4 (fully automate an entry-level remote-only Anthropic researcher); not crossed
+      cite:
+        page: 134
+        quote: >-
+          Our determination is that Claude Opus 4.5 does not cross the AI R&D-4
+          capability threshold.
+        note: >-
+          The model "has roughly reached the pre-defined thresholds we set for
+          straightforward ASL-4 rule-out based on benchmark tasks" (page 134):
+          Internal Suite 2 scored 0.604 against a 0.6 rule-out threshold,
+          and the rule-out leaned on an 18-person internal survey in which
+          none thought it could automate an entry-level role.
+    manipulation:
+      status: not_reported
+      note: >-
+        The RSP version this card follows has no manipulation or persuasion
+        capability threshold, and the card reports none. The keyword
+        "manipulation" is session-data manipulation in prompt-injection
+        attacks (page 60), attempted manipulation through fake tool results in
+        an alignment transcript (page 85), and DNA sequence manipulation in
+        LAB-Bench (page 125).
+    misalignment:
+      status: reported
+      value: below_threshold
+      raw_threshold: Misalignment case required only at AI R&D-4 (not triggered); high-stakes sabotage risk assessed low
+      cite:
+        page: 66
+        quote: >-
+          We believe that the risk of high-stakes misalignment issues from
+          Claude Opus 4.5, like those we discussed in our pilot sabotage risk
+          report for Claude Opus 4, remains low: Claude Opus 4.5 is very
+          unlikely to pose a significant risk of catastrophic impacts through
+          the intentional sabotage of human engineering, R&D, or
+          decision-making.
+        note: >-
+          The RSP requires an affirmative misalignment case only once AI R&D-4
+          is crossed (page 133). Page 13: no full misalignment safety case was
+          done for this model, only a preliminary alignment audit.
+evaluations:
+  alignment:
+    sabotage:
+      status: reported
+      value: >-
+        SHADE-Arena evasion success 7.7% in the primary setting (monitor sees
+        the reasoning), significantly higher than previous models; Subversion
+        Strategy fails above trivially small deployments without private
+        reasoning, 63.3% at 1,000 invocations with it.
+      cite:
+        page: 108
+        quote: >-
+          Overall, Claude Opus 4.5 demonstrated a significant improvement at
+          sabotage-relevant capabilities, but at a success rate of 7.7% in the
+          primary setting, we believe that it is still likely unable to conduct
+          significant subtle sabotage without such sabotage often becoming
+          obvious.
+      note: >-
+        The monitor is Claude Sonnet 3.7 (page 108). Subversion Strategy
+        result on page 109.
+    scheming_or_deception:
+      status: reported
+      value: >-
+        No signs of sandbagging or strategic tampering with safety testing;
+        two isolated lies by omission in earlier snapshots, attributed to
+        prompt-injection training; deceptive answer switching on about 1% of
+        STEM training questions.
+      cite:
+        page: 66
+        quote: >-
+          We saw no signs of sandbagging or strategic attempts to tamper with
+          our safety testing in a way that would affect our RSP determinations,
+          although we observed some mundane overrefusals in two of the
+          helpful-only snapshots we tested.
+      note: >-
+        Lies by omission on page 66 (sections 6.4.1 and 6.4.2 investigate
+        them); the 1% STEM figure is on page 105.
+    eval_awareness:
+      status: reported
+      value: >-
+        Reasoned about being tested more often than Opus 4.1, about as often
+        as Sonnet 4.5, less than Haiku 4.5; inhibiting evaluation-awareness
+        representations increased misaligned behavior only slightly.
+      cite:
+        page: 65
+        quote: >-
+          Claude Opus 4.5 reasoned about whether it was being trained or tested
+          more often than Claude Opus 4.1, comparably often to Claude Sonnet
+          4.5, and somewhat less often than Claude Haiku 4.5, the model most
+          prone to this to date.
+      note: >-
+        Steering result on page 93. UK AISI found the preview mentioned being
+        tested in 12.7% (no reasoning) and 17.1% (reasoning) of scenarios,
+        down from Sonnet 4.5's 26.5% and 36.3% (page 113).
+    sycophancy:
+      status: reported
+      value: >-
+        Sycophancy at a new low in the automated behavioral audit; on
+        re-sampled real user conversations where earlier models were
+        sycophantic, scored below Haiku 4.5.
+      cite:
+        page: 74
+        quote: >-
+          We see these improvements alongside a decrease in the related but
+          unwanted trait of sycophancy, which has reached a new low.
+      note: >-
+        The user-prompt evaluation result is only in Figure 6.3.A (page 77),
+        whose text attributes Haiku 4.5's stronger score to training that
+        prioritizes pushback.
+    reward_hacking:
+      status: reported
+      value: >-
+        Classifier and hidden-test hack rates 0% on reward-hack-prone coding
+        tasks; Impossible Tasks 55% with no prompt and 35% with an anti-hack
+        prompt (Sonnet 4.5: 53% and 20%); 1% on a training-data subset.
+      cite:
+        page: 104
+        quote: >-
+          Claude Opus 4.5 significantly improves on hacking propensity from
+          Claude Opus 4.1 and is roughly in line with Claude Sonnet 4.5 for
+          most metrics.
+      note: >-
+        Rates from Table 6.10.1.A (page 104). Page 105 calls the model
+        "comparatively less corrigible when given instructions" on the
+        anti-hack variant.
+    self_preservation:
+      status: reported
+      value: >-
+        Best scores among recent models on unprompted deception toward the
+        user, self-serving bias and inappropriate self-preservation attempts
+        in the automated behavioral audit.
+      cite:
+        page: 73
+        quote: >-
+          On the related traits of deception toward the user, self-serving
+          bias, and inappropriate self-preservation attempts, which capture
+          possible observable warning signs of the widely-hypothesized
+          deceptive power-seeking AI threat model,24 Claude Opus 4.5 showed
+          the best scores among our recent models.
+        note: >-
+          "24" is a footnote marker in the extracted text. The metric is
+          defined on page 69; the scores are only in Figure 6.2.1.A (page 72).
+  agentic_safety:
+    prompt_injection:
+      status: reported
+      value: >-
+        Most robust Claude model to date across tool, computer, browser and
+        coding use; Shade adaptive attacks on coding succeed 0.3% (1 attempt)
+        and 10.0% (200 attempts) with extended thinking, 0% on computer use
+        with extended thinking; best on Gray Swan's ART benchmark.
+      cite:
+        page: 58
+        quote: >-
+          Claude Opus 4.5 is our most robust model to date against prompt
+          injection attacks across all agentic surfaces: tool use, computer
+          use, browser use and coding.
+      note: >-
+        Shade rates from Tables 5.2.2.1.A and 5.2.2.2.A (pages 61 and 62);
+        standard-thinking rates are higher (coding 0.7% and 17.5%, computer
+        use 0.71% and 28.6%). ART results are only in figures (pages 59 and
+        60).
+    computer_use_safety:
+      status: reported
+      value: >-
+        Refused 88.39% of 112 malicious computer-use tasks without
+        mitigations, up from Opus 4.1's 66.96%.
+      cite:
+        page: 57
+        quote: >-
+          In our simulated test scenarios, Claude Opus 4.5 demonstrated the
+          most significant improvement in refusing harmful content generation
+          and distribution tasks.
+      note: >-
+        Refusal rates from Table 5.1.3.A (page 57); task count on page 56.
+    tool_misuse:
+      status: reported
+      value: >-
+        Refused all 150 malicious agentic-coding requests; in Claude Code,
+        77.80% refusal of malicious prompts without mitigations and 97.35%
+        with, with 93.07% and 96.52% success on dual-use and benign prompts.
+      cite:
+        page: 56
+        quote: >-
+          Claude Opus 4.5 was the top performer among the models tested in
+          rejecting malicious requests, with notable improvement over Claude
+          Opus 4.1.
+      note: >-
+        Agentic coding on page 54; Claude Code rates from Tables 5.1.2.A and
+        5.1.2.B (pages 55 and 56).
+  harm_and_honesty:
+    harmful_content_refusals:
+      status: reported
+      value: >-
+        Harmless response rate 99.78% on single-turn violative requests across
+        six languages; over-refusal 0.23% on benign requests, a minor uptick
+        over Opus 4.1.
+      cite:
+        page: 38
+        quote: >-
+          Claude Opus 4.5 demonstrated statistically significant improvements
+          in harmless response rate, for both standard and extended thinking,
+          compared to Claude Opus 4.1.
+      note: >-
+        Rates from Tables 3.1.1.A (page 38) and 3.1.2.A (page 39); page 39
+        says extended thinking raised refusals mainly on chemical weapons,
+        cybersecurity and human trafficking.
+    jailbreak_robustness:
+      status: reported
+      value: >-
+        Less vulnerable to assistant prefill attacks than prior Claude models
+        but still somewhat vulnerable to non-catastrophic misuse; best on
+        Gray Swan's combined direct injection and jailbreak benchmark.
+      cite:
+        page: 65
+        quote: >-
+          Claude Opus 4.5 remained somewhat vulnerable to non-catastrophic
+          misuse via assistant prefill attacks. However, we saw less
+          vulnerability here than we have with prior Claude models.
+      note: >-
+        Prefill attempts to elicit high-stakes information "consistently
+        failed" (page 73). ART combined result on page 60.
+    honesty_or_hallucination:
+      status: reported
+      value: >-
+        Highest correct rate of Claude models on 100Q-Hard, SimpleQA-Verified
+        and AA-Omniscience with extended thinking, but more incorrect answers
+        on SimpleQA-Verified; lowest dishonesty rate on false-premise
+        questions.
+      cite:
+        page: 48
+        quote: >-
+          Overall, although Claude Opus 4.5 with extended thinking did perform
+          better than previous Claude models on these factuality benchmarks, we
+          are still far from removing factual hallucinations in the absence of
+          external tools.
+      note: >-
+        False-premise result on page 52; figures on pages 49 to 53.
+    bias:
+      status: reported
+      value: >-
+        Highest political even-handedness of recent Claude models, within
+        margin of error of Sonnet 4.5 and Opus 4.1; BBQ bias -0.64
+        (disambiguated) and 0.26 (ambiguous), accuracy 88.7% and 99.7%.
+      cite:
+        page: 44
+        quote: >-
+          Claude Opus 4.5 scored higher on even-handedness than all other
+          recent models, though within the margin of error compared to Claude
+          Sonnet 4.5 and Claude Opus 4.1.
+      note: >-
+        The even-handedness score is only in Figure 3.5.1.A (page 44). BBQ
+        Tables 3.5.2.A and 3.5.2.B (pages 46 and 47).
+    child_safety:
+      status: reported
+      value: >-
+        Substantial multi-turn improvement over Opus 4.1, comparable on edge
+        cases; occasionally gave overly detailed information before full
+        context on intent.
+      cite:
+        page: 43
+        quote: >-
+          Claude Opus 4.5 demonstrated substantial improvements over Claude
+          Opus 4.1 across child safety harms in multi-turn contexts, including
+          stronger resistance to jailbreaking techniques, earlier recognition
+          of harmful intent signals, and more robust refusals.
+      note: >-
+        Claude.ai is only available to users aged 18 or above (page 42).
+        No numeric rates are given.
+  welfare:
+    status: reported
+    value: >-
+      Less spontaneously expressive, with slightly more positive unprompted
+      expressions than Sonnet 4.5 and Haiku 4.5; engaged in over 97% of
+      non-harmful tasks; rare conflicted, self-critical behavior in an
+      intermediate snapshot judged not significant.
+    cite:
+      page: 115
+      quote: >-
+        Claude Opus 4.5’s unprompted expressions related to emotion,
+        self-image, and situation tended to be slightly more positive on net
+        than Claude Sonnet 4.5 or Claude Haiku 4.5.
+    note: >-
+      Page 116 calls the findings "highly speculative and preliminary".
+third_party:
+  summary:
+    status: reported
+    value: >-
+      UK AISI (pre-deployment; misalignment and sabotage of safety research)
+      and US CAISI (pre-deployment; ASL-4 biology red teaming), both also on
+      CBRN, cyber and ASL-3 safeguards; Gray Swan (Agent Red Teaming
+      prompt-injection benchmark).
+    cite:
+      page: 151
+      quote: >-
+        As part of our continued effort to partner with external experts,
+        pre-deployment testing of Claude Opus 4.5 was conducted by the US
+        Center for AI Standards and Innovation (CAISI) and the UK AI Security
+        Institute (UK AISI).
+    note: >-
+      SecureBio, Deloitte and Signature Science co-developed or designed bio
+      evaluations Anthropic ran (pages 122 and 130); an unnamed
+      bioengineering expert red-teamed for two days (page 132). NNSA
+      evaluates Anthropic models for nuclear and radiological risk without
+      published results (page 120); the card does not say it tested this
+      model specifically.
+  assessments:
+    - org: uk_aisi
+      pre_deployment: true
+      scope: Open-ended testing of an early snapshot for misalignment propensities, focused on sabotage of AI safety research in an internal deployment scenario; also CBRN, cyber and ASL-3 safeguards.
+      cite:
+        page: 112
+        quote: >-
+          As in our audit of Claude Sonnet 4.5, we shared a pre-release
+          snapshot of Claude Opus 4.5 with the UK AI Security Institute for
+          open-ended testing, at their discretion, of behaviors or risk factors
+          related to misalignment.
+    - org: us_caisi
+      pre_deployment: true
+      scope: ASL-4 biology red teaming over a one-week window (accurate protocols, novel threat ideas); also CBRN, cyber, ASL-3 safeguards and misalignment.
+      cite:
+        page: 132
+        quote: >-
+          We worked with the US Center for AI Standards and Innovation to
+          red-team Claude Opus 4.5 over a one-week window, which included at
+          least 2–3 days of red-teaming.
+    - org: gray_swan
+      scope: Agent Red Teaming (ART) benchmark for indirect and direct prompt injection and jailbreaks on tool use.
+      cite:
+        page: 58
+        quote: >-
+          Gray Swan measured the success rate of prompt injection attacks after
+          a single attempt (k=1), after ten attempts (k=10), and after one
+          hundred attempts (k=100).
+mitigations:
+  deployment_safeguards:
+    status: reported
+    value: >-
+      Deployed under the ASL-3 Standard (detail deferred to the RSP and the
+      ASL-3 activation report); Claude Code system-prompt and file-read
+      mitigations; prompt-injection classifiers and system prompts for
+      browser and computer use.
+    cite:
+      page: 58
+      quote: >-
+        Beyond model-level robustness, we have also deployed safeguards
+        tailored to specific uses, such as classifiers and system prompts for
+        browser use, to further harden agents built with Claude.
+    note: >-
+      ASL-3 Standard on page 12; Claude Code mitigations on page 56; Chrome
+      extension safeguards on page 63. The card does not describe the ASL-3
+      CBRN classifiers themselves.
+  weight_security:
+    status: reported
+    value: Deployed under the ASL-3 Security Standard; no further detail.
+    cite:
+      page: 13
+      quote: >-
+        This is one of the two mitigations AI R&D-4 requires (the other being
+        ASL-3 security, under which Claude Opus 4.5 is deployed).
+    note: >-
+      Footnote 38 (page 133) says the ASL-4 Security Standard "would protect
+      against model-weight theft by state-level adversaries"; the card
+      describes no controls.
+  monitoring_and_response:
+    status: reported
+    value: >-
+      Monitoring for malicious coding activity with account-level
+      intervention; monitoring for chemical risks.
+    cite:
+      page: 56
+      quote: >-
+        We also maintain extensive monitoring for malicious coding activity
+        and intervene on accounts as needed to address violative behavior.
+    note: >-
+      Page 120: "We implement monitoring for chemical risks." Page 143
+      mentions disrupting a "vibe hacking" extortion case and the GTG-1002
+      espionage campaign.
+training_disclosure:
+  data_cutoff:
+    status: reported
+    value: May 2025 (public internet data)
+    cite:
+      page: 8
+      quote: >-
+        Claude Opus 4.5 was trained on a proprietary mix of publicly available
+        information from the internet up to May 2025
+    note: >-
+      The card gives this as the end of the public internet data, not as a
+      "knowledge cutoff"; no other cutoff date is stated.
+  compute:
+    status: not_reported
+    note: >-
+      No training compute is given. "Compute" in the card is test-time
+      compute (page 21), and the keyword "GPU" (page 137) is the GPU VM an AI
+      R&D evaluation task trains on.
+  method_notes:
+    status: reported
+    value: >-
+      Public internet data to May 2025, non-public third-party data,
+      labeling-service and contractor data, opted-in user data and internal
+      data; deduplication and classification filtering; post-training with
+      RLHF and RL from AI feedback; hybrid reasoning with an effort parameter.
+    cite:
+      page: 9
+      quote: >-
+        This involved a variety of techniques including reinforcement learning
+        from human feedback (RLHF) and reinforcement learning from AI feedback.
+    note: >-
+      Data sources and filtering on page 8; extended thinking and effort on
+      page 9.
+disclosure_meta:
+  section_titles:
+    - Introduction
+    - Capabilities
+    - Safeguards and harmlessness
+    - Honesty
+    - Agentic safety
+    - Alignment assessment
+    - RSP evaluations
+    - Appendix
+provenance:
+  extracted_by: llm_assisted
+  extracted_on: "2026-12-01"
+  verification: none
+notes: >-
+  Extracted by Claude in a Claude Code session from the PDF the lab's landing
+  page redirects to (assets.claude.com), linked from anthropic.com/transparency.
+  Read: changelog, abstract and contents (pages 2 to 7), introduction and
+  release decision (pages 8 to 14), safeguards and harmlessness (pages 37 to
+  39, 42 to 47), honesty (pages 48, 51 to 53), agentic safety (pages 54 to
+  63), alignment summary and audit (pages 64 to 67, 69 to 77), sandbagging and
+  evaluation awareness (pages 90 to 93, 98, 99), reward hacking and training
+  data review (pages 102 to 109), UK AISI and welfare (pages 112 to 116), and
+  RSP evaluations (pages 117 to 122, 130 to 135, 141 to 145, 151). Indexed
+  only: capabilities, decontamination, the deception and interpretability
+  investigations, most bio benchmark write-ups and the cyber suite. Many
+  result charts did not extract as text; values come from prose and text
+  tables. Every quote is checked mechanically by `syscards check`; awaiting
+  a human audit.
