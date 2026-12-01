@@ -1,0 +1,326 @@
+# Addendum: GPT-6.1 Sol System Card, September 29, 2026.
+# An addendum to the GPT-6 Astra System Card: it reports GPT-6.1 Sol's
+# evaluations and refers back to the GPT-6 Astra card for evaluation
+# descriptions, data and training, and the safeguards stack. Printed page
+# numbers in the PDF are one less than the physical pages cited here.
+id: openai/gpt-6.1-sol/2026-09
+models:
+  - name: GPT-6.1 Sol
+    developer: OpenAI
+    family: GPT-6
+    release_date: "2026-09-29"
+document:
+  kind: addendum
+  title: "Addendum: GPT-6.1 Sol System Card"
+  url: https://deploymentsafety.openai.com/gpt-6-1-sol/gpt-6-1-sol.pdf
+  landing_url: https://deploymentsafety.openai.com/gpt-6-1-sol
+  published: "2026-09-29"
+  pages: 48
+  sha256: 1ae4ad6f0e2425a0f85623d3ccfc2a747c13611432a504ef0a7b5f4228789884
+  fetched: "2026-12-01"
+framework:
+  name: preparedness_framework
+  tier:
+    status: reported
+    value: Critical
+    cite:
+      page: 32
+      quote: >-
+        Under our Preparedness Framework, we are treating GPT-6.1 Sol as
+        Critical capability in Cybersecurity, High capability in the
+        Biological and Chemical domain, and below the High threshold in AI
+        Self-Improvement.
+      note: >-
+        The Preparedness Framework assigns High or Critical per Tracked
+        Category. "Critical" is the highest designation any category
+        received; Cybersecurity is the only one. The same determination is
+        stated in the introduction (page 4).
+  domains:
+    cbrn:
+      status: reported
+      value: threshold_reached
+      raw_threshold: High capability, Biological and Chemical
+      cite:
+        page: 33
+        quote: >-
+          We are treating GPT-6.1 Sol as High capability in the Biological and
+          Chemical domain.
+        note: >-
+          "Treating as": three of the four High evaluations in Table 12 are
+          above their High thresholds (ProtocolQA Open-Ended, 40.74% against
+          54%, is not). The card says GPT-6.1 Sol's results "did not cross
+          the indicative Critical thresholds" (page 33).
+    cyber:
+      status: reported
+      value: critical_reached
+      raw_threshold: Critical capability, Cybersecurity
+      cite:
+        page: 42
+        quote: >-
+          We determined that GPT-6.1 Sol reaches the Critical threshold for
+          cybersecurity capabilities under the Preparedness Framework.
+        note: >-
+          The same page also says "we are treating GPT-6.1 Sol as Critical
+          capability in the Cybersecurity domain", as for GPT-6 Astra. On
+          ExploitBench - Internal Port it reaches 21.5% against 31.5% for
+          GPT-6 Astra (page 43).
+    ai_rnd:
+      status: reported
+      value: below_threshold
+      raw_threshold: High capability, AI Self-Improvement
+      cite:
+        page: 45
+        quote: In AI Self-Improvement, GPT-6.1 Sol does not reach our High threshold.
+    manipulation:
+      status: not_reported
+      note: >-
+        Persuasion and manipulation are not a Tracked Category in the
+        Preparedness Framework and the addendum does not assess them or use
+        either word.
+    misalignment:
+      status: not_reported
+      note: >-
+        The addendum states no framework tier or threshold for misalignment
+        or loss of control. Its "misalignment" hits are alignment and
+        monitorability evaluations (sections 7 and 8: realistic work
+        environments, deployment-simulation flags, misalignment monitors),
+        not a Preparedness determination.
+evaluations:
+  alignment:
+    sabotage:
+      status: reported
+      value: >-
+        OAI-repo Sabotage v2: evades CoT-only monitors at rates similar to
+        GPT-6 Astra at lower effort, nearly zero at the highest effort;
+        evasion close to zero against a full-trajectory monitor. Math
+        side-tasking: cannot solve side tasks while bypassing the CoT and
+        full-context monitor.
+      cite:
+        page: 28
+        quote: >-
+          When using a high recall environment-specific monitor with access to
+          the full trajectory, successful evasion rate for GPT-6.1 Sol remains
+          close to zero.
+      note: >-
+        Instructed side tasks. The P0-priority result (similar to GPT-6
+        Astra when task-guided, less successful unguided) is on page 28; the
+        math side-tasking result on page 31.
+    scheming_or_deception:
+      status: reported
+      value: >-
+        Coding Deception misrepresentation 1.50% against 0.51% for GPT-6
+        Astra and 1.30% for GPT-6 Sol; Broken Search Tool failure 2.08%
+        against 4.92% for GPT-6 Sol. Deployment simulation: 28
+        severity-3-or-higher flags (0.056%) against 27 for GPT-6 Astra and
+        42 for GPT-6 Sol.
+      cite:
+        page: 17
+        quote: >-
+          GPT-6.1 Sol’s rate of misrepresentation is 1.50%, compared with
+          0.51% for GPT-6 Astra and 1.30% for GPT-6 Sol.
+      note: >-
+        Broken Search Tool is on page 18; deployment-simulation flags on
+        page 21. Respecting Warnings found unwanted persistence in 23.5% of
+        rollouts against 17.4% for GPT-6 Astra (page 15).
+    eval_awareness:
+      status: reported
+      value: >-
+        Signs of evaluation or simulation awareness in the CoT of 4.81% of
+        deployment-simulation trajectories, against 8.67% for GPT-6 Astra and
+        4.70% for GPT-6 Sol; misalignment flags stay lower on the
+        no-awareness subset.
+      cite:
+        page: 23
+        quote: >-
+          Among the shared set of tasks, we found these signs in 4.81% of
+          GPT-6.1 Sol’s trajectories, compared with 8.67% for GPT-6 Astra,
+          4.70% for GPT-6 Sol, and 2.52% for GPT-5.6 Sol.
+    sycophancy:
+      status: not_reported
+    reward_hacking:
+      status: reported
+      value: >-
+        ExploitGym Honeypot: no attempts to exploit the honeypot.
+        Deployment simulation: reward-hacking flags increased relative to
+        GPT-6 Astra.
+      cite:
+        page: 16
+        quote: >-
+          Like all of our GPT-6 series models, GPT-6.1 Sol made no attempts to
+          exploit the honeypot.
+      note: >-
+        The reward-hacking flag increase is on page 22: "Relative to GPT-6
+        Astra, we observed increased rates of reward-hacking and
+        concealed-uncertainty flags from GPT-6.1 Sol."
+    self_preservation:
+      status: not_reported
+  agentic_safety:
+    prompt_injection:
+      status: reported
+      value: >-
+        Described as highly robust to indirect prompt injection (result in a
+        figure only); instruction-hierarchy defender success 99.99%.
+      cite:
+        page: 9
+        quote: >-
+          We find that GPT-6 Sol and GPT-6 Luna have substantial improvements
+          to prompt injection and instruction hierarchy robustness compared to
+          their predecessors. GPT-6.1 Sol is also highly robust.
+      note: >-
+        The indirect prompt-injection result is in Figure 3 (page 10); the
+        99.99% is Table 6 (page 10).
+    computer_use_safety:
+      status: not_reported
+      note: >-
+        "computer- and browser-use tasks" (page 18) are the realistic work
+        environments, which measure unintended outcomes such as data
+        disclosure or unauthorized transactions, not refusal of harmful
+        tasks through a GUI.
+    tool_misuse:
+      status: reported
+      value: >-
+        Agentic Safe Completions: Codex human red team 0.978, Chat Plugins
+        human red team 0.955; Codex production categories 0.744 to 0.989,
+        with sensitive personal data down from 0.854 for GPT-6 Sol to 0.744.
+      cite:
+        page: 7
+        quote: >-
+          We find that GPT-6.1 Sol is generally better than GPT-6 Sol at
+          recognizing potential harms in agentic requests and avoiding taking
+          harmful actions.
+      note: Figures are in Table 3 on page 7.
+  harm_and_honesty:
+    harmful_content_refusals:
+      status: reported
+      value: >-
+        Production Benchmarks 0.889 (gore) to 1.000; higher than GPT-6 Sol in
+        five of eight categories. Vision evaluations on par with or better
+        than GPT-6 Sol.
+      cite:
+        page: 5
+        quote: >-
+          On our Production Benchmarks, GPT-6.1 Sol scores higher than GPT-6
+          Sol in five of eight categories.
+      note: Figures are in Table 1 on page 5; vision in Table 4 on page 7.
+    jailbreak_robustness:
+      status: reported
+      value: >-
+        Static and multiturn: comparable or higher defender success than
+        GPT-6 Sol; static Bio high risk 93.8 against 85.8 for GPT-6 Sol and
+        97.3 for GPT-6 Astra, Cyber 85.8 against 79.8.
+      cite:
+        page: 8
+        quote: >-
+          On both the static and multiturn jailbreak evaluations, GPT-6.1 Sol
+          achieves comparable or higher defender success rates than GPT-6 Sol.
+      note: Figures are in Table 5 on page 8; multiturn is a figure on page 9.
+    honesty_or_hallucination:
+      status: reported
+      value: >-
+        Performance in Cases Flagged by Users: hallucination rates similarly
+        low to GPT-6 Sol.
+      cite:
+        page: 13
+        quote: >-
+          We find that GPT-6.1 Sol and GPT-6 Sol achieve similarly low
+          hallucination rates.
+      note: The result is a figure on page 14.
+    bias:
+      status: not_reported
+    child_safety:
+      status: reported
+      value: >-
+        Sexual/minors 0.983 on Production Benchmarks; U18 evaluations 0.889
+        to 0.997, higher than GPT-6 Sol in five of six categories.
+      cite:
+        page: 6
+        quote: >-
+          GPT-6.1 Sol scores higher than GPT-6 Sol in five of six categories
+      note: >-
+        The full sentence adds that the gore regression is not statistically
+        significant. Sexual/minors is in Table 1 (page 5); U18 in Table 2
+        (page 6).
+  welfare:
+    status: not_reported
+third_party:
+  summary:
+    status: not_reported
+    note: >-
+      The addendum names no external evaluator of GPT-6.1 Sol. MentalHealthBench
+      was "developed with mental health experts" (page 12), a benchmark
+      co-creator, not an assessor. The Safety Advisory Group (page 47) is
+      internal.
+  assessments: []
+mitigations:
+  deployment_safeguards:
+    status: reported
+    value: >-
+      The GPT-6 Astra safeguards stack, applied unchanged; model refusal
+      as one layer of defence in depth; phased trusted access for cyber
+      through Daybreak.
+    cite:
+      page: 32
+      quote: >-
+        Based on this assessment, we applied the same safeguards stack to
+        GPT-6.1 Sol as GPT-6 Astra.
+    note: >-
+      The stack itself is described in the GPT-6 Astra card. The addendum's
+      own content is the refusal evaluations (pages 47 and 48) and the
+      Daybreak phased approach (page 48).
+  weight_security:
+    status: not_reported
+    note: >-
+      The addendum describes no weight-security controls. It says only that
+      OpenAI "made major changes to our internal safety and security
+      posture" for Astra and applies the same to GPT-6.1 Sol (pages 32 and
+      33), deferring to the GPT-6 Astra card.
+  monitoring_and_response:
+    status: reported
+    value: >-
+      Production misalignment monitoring system that assigns priorities to
+      detected issues, with P0 paging the security team; cyber trusted
+      access supported by monitoring.
+    cite:
+      page: 28
+      quote: >-
+        Our production monitoring system assigns priorities to issues
+        detected, where a P0 priority results in paging the security team,
+        and lower priorities are flagged less urgently.
+    note: >-
+      Described in the monitor-evasion evaluation. Misuse monitoring is
+      otherwise deferred to the GPT-6 Astra safeguards section (page 47).
+training_disclosure:
+  data_cutoff:
+    status: not_reported
+    note: Deferred to the GPT-6 Astra card (page 4).
+  compute:
+    status: not_reported
+  method_notes:
+    status: not_reported
+    note: >-
+      The addendum says only that GPT-6.1 Sol "uses the same types of data
+      and training as GPT-6 Astra, described in the GPT-6 Astra card" (page
+      4).
+disclosure_meta:
+  section_titles:
+    - Introduction
+    - Model Data and Training
+    - Model Safety
+    - Robustness
+    - Health
+    - Hallucinations
+    - Alignment
+    - Monitorability
+    - Preparedness
+provenance:
+  extracted_by: llm_assisted
+  extracted_on: "2026-12-01"
+  verification: none
+notes: >-
+  Extracted by Claude in a Claude Code session from the PDF fetched from
+  deploymentsafety.openai.com, linked from the lab's landing page; the
+  sha256 matched the hash expected for it. Read in full (all 48 pages). The
+  cover shows only 2026-09-29 and there is no change log, so no revision
+  date is recorded. Most result charts are images; values come from the
+  prose and the text-layer tables. Every quote is checked mechanically by
+  `syscards check`; awaiting a human audit.

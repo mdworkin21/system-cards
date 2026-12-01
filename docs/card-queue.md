@@ -20,9 +20,9 @@ not fetched), `listed` (on the lab's index, document not located).
 | 3 | Gemini 4 Argon Model Card | Google DeepMind | 2026-10 (as printed) | extracted | `google-deepmind/gemini-4-argon/2026-10`. The model card is the record; the separate Safety & Security Report is not extracted |
 | 4 | Claude Sonnet 5.5 System Card | Anthropic | 2026-09-28 | extracted | `anthropic/claude-sonnet-5.5/2026-09`; assets.claude.com/870c8f525702625d2c62fc6dd04c857e3250bec1.pdf (the landing page redirects there), 148 pp, sha256 `89cfd6a6…` |
 | 5 | Claude Haiku 5.5 System Card | Anthropic | 2026-10-07 | cached | 144 pp, sha256 `d5dbaab6…` |
-| 6 | Addendum to GPT-6 Astra: GPT-6.1 Sol; GPT-6.1 Terra | OpenAI | 2026-09-29; 2026-10-26 | cached | `kind: addendum`, two documents (two runs). Sol: deploymentsafety.openai.com/gpt-6-1-sol/gpt-6-1-sol.pdf, 48 pp, sha256 `1ae4ad6f…`. Terra: deploymentsafety.openai.com/gpt-6-1-terra/gpt-6-1-terra.pdf, 36 pp, sha256 `c9db3076…` |
+| 6 | Addendum to GPT-6 Astra: GPT-6.1 Sol; GPT-6.1 Terra | OpenAI | 2026-09-29; 2026-10-26 | extracted | `openai/gpt-6.1-sol/2026-09` (48 pp, `1ae4ad6f…`) and `openai/gpt-6.1-terra/2026-10` (36 pp, `c9db3076…`; the PDF prints no date, so the date is the landing page's) |
 | 7 | GPT-6.2 Astra and Sol System Card | OpenAI | 2026-11-17 (revised 11-22) | extracted | `openai/gpt-6.2-astra-sol/2026-11` |
-| 8 | GPT-6.2 in ChatGPT System Card | OpenAI | 2026-11-23 | cached | deploymentsafety.openai.com/gpt-6-2-chatgpt/gpt-6-2-chatgpt.pdf, 30 pp, sha256 `c220086c…`. Scope (ChatGPT deployment vs model) not yet checked |
+| 8 | GPT-6.2 in ChatGPT System Card | OpenAI | 2026-11-23 | extracted | `openai/gpt-6.2-chatgpt/2026-11`; covers "GPT-6.2 (November 23)", the ChatGPT model, with its own Preparedness determinations; 30 pp, `c220086c…` |
 | 9 | Addendum to GPT-6 Luna System Card: October 29, 2026 Update | OpenAI | 2026-10-29 | cached | `kind: addendum`; deploymentsafety.openai.com/gpt-6-luna-october-28-2026-addendum/gpt-6-luna-october-28-2026-addendum.pdf, 16 pp, sha256 `766262a7…`. GPT-6 Luna's base card is Appendix A of the GPT-6 Astra card. The URL slug says October 28; the cover says October 29 |
 
 ## 2. Specialized models (optional)
@@ -52,8 +52,8 @@ resolved from anthropic.com/transparency.
 | 3 | Claude Opus 4.7 System Card | Anthropic | extracted | `anthropic/claude-opus-4.7/2026-04`; 232 pp, sha256 `a7729a0e…` |
 | 4 | Claude Opus 4.6 System Card | Anthropic | extracted | `anthropic/claude-opus-4.6/2026-02`; 213 pp, sha256 `4db67c6b…` |
 | 5 | Claude Opus 4.5 System Card | Anthropic | extracted | `anthropic/claude-opus-4.5/2025-11`; 153 pp, sha256 `33be92ef…` |
-| 6 | GPT-5.6 System Card | OpenAI | listed | 2026-07-09 (updated 08-03); deploymentsafety.openai.com/gpt-5-6 |
-| 7 | GPT-5.5 System Card | OpenAI | listed | 2026-04-23 (updated 08-19); deploymentsafety.openai.com/gpt-5-5 |
+| 6 | GPT-5.6 System Card | OpenAI | extracted | `openai/gpt-5.6/2026-07`; GPT-5.6 Sol, Terra, Luna; deploymentsafety.openai.com/gpt-5-6/gpt-5-6.pdf, 82 pp, `aa8073bc…`, revised 2026-08-19 |
+| 7 | GPT-5.5 System Card | OpenAI | extracted | `openai/gpt-5.5/2026-04`; GPT-5.5 and GPT-5.5 Pro; deploymentsafety.openai.com/gpt-5-5/gpt-5-5.pdf, 46 pp, `31133a3f…`, revised 2026-08-19 |
 | 8 | Gemini 3 Pro Model Card | Google DeepMind | listed | deepmind.google/models/model-cards/gemini-3-pro |
 | 9 | Claude Fable 5 & Mythos 5; Mythos Preview; Sonnet 5 | Anthropic | url | assets.claude.com/57a52ea7…, 7624816413…, 283ef97c… |
 | 10 | Sonnet 4.5; Haiku 4.5; Claude 3.7 Sonnet | Anthropic | listed | On the transparency hub; older lines |

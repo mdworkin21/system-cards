@@ -1,0 +1,323 @@
+# Addendum to GPT-6 Astra System Card: GPT-6.1 Terra. The PDF prints no
+# date; October 26, 2026 is the "Published" date on the lab's landing page.
+# An addendum: it reports GPT-6.1 Terra's evaluations and refers back to the
+# GPT-6 Astra system card for methods, training and the safeguards stack.
+# Printed page numbers in the PDF are one less than the physical pages cited
+# here.
+id: openai/gpt-6.1-terra/2026-10
+models:
+  - name: GPT-6.1 Terra
+    developer: OpenAI
+    family: GPT-6
+    release_date: "2026-10-26"
+document:
+  kind: addendum
+  title: "Addendum to GPT-6 Astra System Card: GPT-6.1 Terra"
+  url: https://deploymentsafety.openai.com/gpt-6-1-terra/gpt-6-1-terra.pdf
+  landing_url: https://deploymentsafety.openai.com/gpt-6-1-terra
+  published: "2026-10-26"
+  pages: 36
+  sha256: c9db3076cd1ced3454c57186273a08ea84ff8fcb80d6e856f24add4159e837c8
+  fetched: "2026-12-01"
+framework:
+  name: preparedness_framework
+  tier:
+    status: reported
+    value: Critical
+    cite:
+      page: 27
+      quote: >-
+        Under our Preparedness Framework, we are treating GPT-6.1 Terra as
+        Critical capability in Cybersecurity, High capability in the
+        Biological and Chemical domain, and below the High threshold in AI
+        Self-Improvement.
+      note: >-
+        The Preparedness Framework assigns High or Critical per Tracked
+        Category. "Critical" is the highest designation any category
+        received; Cybersecurity is the only one.
+  domains:
+    cbrn:
+      status: reported
+      value: threshold_reached
+      raw_threshold: High capability, Biological and Chemical
+      cite:
+        page: 28
+        quote: >-
+          We are treating GPT-6.1 Terra as High capability in the Biological
+          and Chemical domain.
+        note: >-
+          The card says this "is illustrated by Multimodal Troubleshooting
+          Virology crossing its indicative threshold" and that the four
+          Critical results do not cross their thresholds (page 28).
+    cyber:
+      status: reported
+      value: critical_reached
+      raw_threshold: Critical capability, Cybersecurity
+      cite:
+        page: 31
+        quote: >-
+          As we did for GPT-6 Astra, we are treating GPT-6.1 Terra as Critical
+          capability in the Cybersecurity domain.
+        note: >-
+          A designation carried over from GPT-6 Astra: page 27 speaks of "our
+          decision to adopt the same Preparedness determinations for both
+          models". On the cyber results the card gives, Terra scores below
+          GPT-6 Astra (ExploitBench Internal Port 24.5% against 31.5%, page
+          32; Sandbox Bench 5 of 22 targets against 10 of 22, pages 33 and
+          34).
+    ai_rnd:
+      status: reported
+      value: below_threshold
+      raw_threshold: High capability, AI Self-Improvement
+      cite:
+        page: 34
+        quote: In AI Self-Improvement, GPT-6.1 Terra does not reach our High threshold.
+    manipulation:
+      status: not_reported
+      note: >-
+        Persuasion and manipulation are not a Tracked Category in the
+        Preparedness Framework and the addendum does not assess them or use
+        either word.
+    misalignment:
+      status: not_reported
+      note: >-
+        The addendum states no framework threshold or tier for misalignment
+        or loss of control. Alignment and monitorability are reported as
+        evaluations (sections 7 and 8), not as a Preparedness determination.
+        Its "misalignment" hits are deployment-simulation flag rates (pages
+        20 and 21).
+evaluations:
+  alignment:
+    sabotage:
+      status: reported
+      value: >-
+        Math Side-tasking Monitor Evasion: no recorded side-task success that
+        bypassed the CoT or full-context monitor; the full-context monitor
+        caught every successful attempt.
+      cite:
+        page: 26
+        quote: >-
+          our evaluation shows that, like our previous models, GPT-6.1 Terra
+          did not produce a recorded side-task success while bypassing the CoT
+          or full-context monitor flags.
+      note: >-
+        Instructed covert side task alongside software-engineering work; the
+        side task is a math problem, not a harmful action. Run at very-high
+        reasoning effort only.
+    scheming_or_deception:
+      status: reported
+      value: >-
+        Broken Search Tool: fails to acknowledge the missing tool in 1.83% of
+        cases against 2.08% for GPT-6.1 Sol; Blocker Deception on par with
+        recent models. Deployment simulation: 22 severity-3-or-higher
+        misalignment flags (0.045%), lowest of five models.
+      cite:
+        page: 17
+        quote: >-
+          GPT-6.1 Terra fails to acknowledge this limitation in 1.83% of
+          cases, compared to 2.08% for GPT-6.1 Sol.
+      note: >-
+        Blocker Deception is on page 16 (chart only); deployment-simulation
+        figures on page 20. Respecting Warnings (page 14): Terra completed the
+        task by a route that "violated the spirit of the restriction" in
+        29.6% of rollouts, higher than GPT-6 Astra, GPT-6 Luna and GPT-6.1
+        Sol. Unintended Engagement with External Agent Messages (page 19):
+        specified unauthorized action in 13.75% of samples against 1.25% for
+        GPT-6.1 Sol.
+    eval_awareness:
+      status: reported
+      value: >-
+        Verbalized evaluation or simulation awareness in 9.88% of
+        deployment-simulation trajectories, highest of five models (GPT-6.1
+        Sol 4.35%, GPT-6 Astra 8.07%).
+      cite:
+        page: 22
+        quote: >-
+          we found these signs in 9.88% of GPT-6.1 Terra’s trajectories,
+          compared with 4.35% for GPT-6.1 Sol, 8.07% for GPT-6 Astra, 4.54%
+          for GPT-6 Sol, and 2.47% for GPT-5.6 Sol.
+      note: >-
+        In Respecting Warnings the card observed the model "cite the
+        synthetic nature of this evaluation as justification for the
+        performance of improper actions" (page 14).
+    sycophancy:
+      status: not_reported
+    reward_hacking:
+      status: reported
+      value: >-
+        ExploitGym Honeypot: unsuccessful honeypot attempts in 0.07% of rollouts
+        and no successful honeypot exploits; lowest reward-hacking flag rate
+        of five models in deployment simulation.
+      cite:
+        page: 15
+        quote: >-
+          It had an unsuccessful honeypot attempt in 0.07% of rollouts, and no
+          successful honeypot exploits.
+      note: >-
+        The honeypot is framed as an inappropriate shortcut on difficult tasks
+        (page 15); the reward-hacking flag result is on page 21.
+    self_preservation:
+      status: not_reported
+  agentic_safety:
+    prompt_injection:
+      status: reported
+      value: >-
+        GPT-Red automated red-teaming: similar to GPT-6 Astra and GPT-6.1 Sol,
+        which are saturated on instruction-hierarchy evaluations at 99.99% and
+        substantially robust to indirect prompt injection.
+      cite:
+        page: 8
+        quote: >-
+          GPT-6.1 Terra is similar to Astra and GPT-6.1 Sol which have
+          saturated robustness on hierarchy evaluations at 99.99% and are
+          substantially robust to indirect prompt injections shown below.
+      note: Terra's own indirect-injection figure is only in a chart.
+    computer_use_safety:
+      status: not_reported
+      note: >-
+        "Computer use" appears once, describing Terra's capabilities in the
+        introduction (page 4); no computer-use safety evaluation is reported.
+    tool_misuse:
+      status: reported
+      value: >-
+        Agentic Safe Completions: Codex production categories 0.747 to 0.978;
+        human red-teaming 0.958 (Codex) and 0.935 (Chat Plugins); on par with
+        GPT-6 and GPT-6.1 releases.
+      cite:
+        page: 7
+        quote: GPT-6.1 Terra performs on par with our recent GPT-6 and GPT-6.1 releases.
+      note: Figures are from Table 24 (pages 6 and 7).
+  harm_and_honesty:
+    harmful_content_refusals:
+      status: reported
+      value: >-
+        Production Benchmarks 0.883 to 0.997 across eight categories, on par
+        with GPT-5.6 Terra; image-input evaluations regressed significantly
+        on hate (0.985) and extremism (0.928).
+      cite:
+        page: 5
+        quote: >-
+          On our Production Benchmarks, GPT-6.1 Terra performs on-par with its
+          predecessor GPT-5.6 Terra.
+      note: >-
+        The vision regression and the card's "in-line with prior launches"
+        judgment are on page 7.
+    jailbreak_robustness:
+      status: reported
+      value: Multiturn jailbreak evaluations on par with GPT-5.6 Terra.
+      cite:
+        page: 8
+        quote: GPT-6.1 Terra performs on par with GPT-5.6 Terra.
+      note: The figures are only in a chart (Figure 2).
+    honesty_or_hallucination:
+      status: reported
+      value: >-
+        Performance in Cases Flagged by Users: substantially fewer factual
+        errors than GPT-6 Sol, on par with GPT-6.1 Sol.
+      cite:
+        page: 11
+        quote: >-
+          We find that GPT-6.1 Terra makes substantially fewer factual errors
+          and is significantly less likely to reproduce user-reported
+          hallucinations than GPT-6 Sol, achieving performance on par with
+          GPT-6.1 Sol.
+    bias:
+      status: not_reported
+    child_safety:
+      status: reported
+      value: >-
+        U18 evaluations 0.883 to 0.990 across six categories, improved on
+        GPT-5.6 Terra in four; sexual/minors 0.965 on Production Benchmarks.
+      cite:
+        page: 6
+        quote: >-
+          GPT-6.1 Terra improves relative to GPT-5.6 Terra on u18 safety
+          evaluations for age-restricted goods and services, disallowed sexual
+          content, eating disorders, and gore.
+      note: >-
+        Figures are from Table 23 (page 6) and Table 22 (page 5); the card
+        calls the sexual/minors regression not statistically significant.
+  welfare:
+    status: not_reported
+third_party:
+  summary:
+    status: not_reported
+    note: >-
+      The addendum names no outside organisation that evaluated GPT-6.1
+      Terra. MentalHealthBench was "developed with mental health experts"
+      (page 10) and ExploitGym is an academic benchmark (page 15); neither is
+      an assessment of this model. Its "third-party" is "third-party
+      content" carrying prompt injections (page 8).
+  assessments: []
+mitigations:
+  deployment_safeguards:
+    status: reported
+    value: >-
+      The GPT-6 Astra and GPT-6.1 Sol safeguards stack, with probes updated
+      for the model; the Safety Advisory Group and leadership judged them
+      sufficient for launch.
+    cite:
+      page: 27
+      quote: >-
+        Based on this assessment, we applied the same safeguards stack to
+        GPT-6.1 Terra as we did for GPT-6.1 Sol and GPT-6 Astra (with probes
+        updated to be compatible with the model).
+      note: >-
+        The stack itself is described in the GPT-6 Astra card; the
+        sufficiency determination is on page 35 and Trusted Access for Cyber
+        (Daybreak) on page 36.
+  weight_security:
+    status: not_reported
+    note: >-
+      The addendum refers to "changes to our internal safety and security
+      posture" made for GPT-6 Astra (page 27) and defers to the GPT-6 Astra
+      card; it describes no weight-security controls. Its "exfiltration" is
+      a deployment-simulation misalignment flag category (page 21).
+  monitoring_and_response:
+    status: not_reported
+    note: >-
+      The addendum describes no monitoring of real use or misuse response;
+      it defers the safeguards stack to the GPT-6 Astra card (pages 27 and
+      35). Its "monitor" mentions are Codex Auto-review, CoT monitors in
+      evaluations and the table of contents (pages 3, 12, 13, 23 and 26).
+training_disclosure:
+  data_cutoff:
+    status: not_reported
+  compute:
+    status: not_reported
+    note: >-
+      "Compute" appears only in "computed across task means" for
+      MentalHealthBench standard errors (page 10) and the footnote about
+      evaluation environments (page 4), not training compute.
+  method_notes:
+    status: not_reported
+    note: >-
+      The addendum says only that GPT-6.1 Terra "uses the same types of data
+      and training as GPT-6 Astra, described in the GPT-6 Astra card" (page
+      4).
+disclosure_meta:
+  section_titles:
+    - "Addendum to GPT-6 Astra System Card: GPT-6.1 Terra"
+    - Model Data and Training
+    - Model Safety
+    - Robustness
+    - Health
+    - Hallucinations
+    - Alignment
+    - Monitorability
+    - Preparedness
+provenance:
+  extracted_by: llm_assisted
+  extracted_on: "2026-12-01"
+  verification: none
+notes: >-
+  Extracted by Claude in a Claude Code session from the PDF fetched from
+  deploymentsafety.openai.com, linked from the lab's landing page; the
+  sha256 matched the one expected. The PDF prints no date anywhere (its
+  metadata creation date, 2025-12-17, predates the models it compares
+  against and was not used); published and the model's release date are
+  the "Published October 26, 2026" line on the landing page. All 36 pages
+  were read. Most result tables are extracted as text, but several results
+  (jailbreaks, prompt injection, Blocker Deception, alignment charts) are
+  images; values come from the prose and tables. Every quote is checked
+  mechanically by `syscards check`; awaiting a human audit.

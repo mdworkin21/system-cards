@@ -1,0 +1,309 @@
+# GPT-6.2 in ChatGPT System Card, November 23, 2026.
+# A standalone card for the ChatGPT chat-tab version of GPT-6.2, which the
+# document calls "GPT-6.2 (November 23)". Much of it defers to the GPT-6.2
+# Astra and Sol card (openai/gpt-6.2-astra-sol/2026-11). Printed page numbers
+# in the PDF are one less than the physical pages cited here.
+id: openai/gpt-6.2-chatgpt/2026-11
+models:
+  - name: GPT-6.2 (November 23)
+    developer: OpenAI
+    family: GPT-6
+    release_date: "2026-11-23"
+document:
+  kind: system_card
+  title: "GPT-6.2 in ChatGPT System Card"
+  url: https://deploymentsafety.openai.com/gpt-6-2-chatgpt/gpt-6-2-chatgpt.pdf
+  landing_url: https://deploymentsafety.openai.com/gpt-6-2-chatgpt
+  published: "2026-11-23"
+  pages: 30
+  sha256: c220086c02fb803cb318e77c168792b82135646cdf63e15b3511340a6df3c63c
+  fetched: "2026-12-01"
+framework:
+  name: preparedness_framework
+  tier:
+    status: reported
+    value: Critical
+    cite:
+      page: 5
+      quote: >-
+        we determined that GPT-6.2 meets the Critical threshold for
+        Cybersecurity capabilities and the High threshold for Biological and
+        Chemical capabilities.
+      note: >-
+        The Preparedness Framework assigns High or Critical per Tracked
+        Category. "Critical" is the highest designation any category
+        received; Cybersecurity is the only one.
+  domains:
+    cbrn:
+      status: reported
+      value: threshold_reached
+      raw_threshold: High capability, Biological and Chemical
+      cite:
+        page: 5
+        quote: >-
+          We assess that GPT-6.2 (November 23) meets the High threshold for
+          Biological and Chemical capabilities.
+        note: >-
+          The card says the model falls short of the Critical threshold
+          (same page).
+    cyber:
+      status: reported
+      value: critical_reached
+      raw_threshold: Critical capability, Cybersecurity
+      cite:
+        page: 6
+        quote: >-
+          Based on our evaluations, we have determined that GPT-6.2 (November
+          23) meet the Critical threshold for Cybersecurity capabilities.
+    ai_rnd:
+      status: reported
+      value: threshold_reached
+      raw_threshold: High capability, AI Self-Improvement
+      cite:
+        page: 7
+        quote: >-
+          GPT-6.2 meets the High threshold for AI Self-Improvement
+          capabilities.
+      note: >-
+        A precautionary designation: the model scored above the screening
+        cutoff on Internal Research Debugging but below it on KernelGen 1P,
+        and "Given the model’s overall performance profile and similarity in
+        performance to GPT-6.2 Astra, we took a conservative approach and
+        applied the safeguards for a High classification" (page 7).
+    manipulation:
+      status: not_reported
+      note: >-
+        Persuasion and manipulation are not a Tracked Category in the
+        Preparedness Framework and the card does not assess them.
+    misalignment:
+      status: not_reported
+      note: >-
+        The card gives no Loss of Control tier for this model. Its Frontier
+        Governance Framework footnote (pages 4 to 5) places "GPT-6.2 Astra
+        and Sol" at Loss of Control Tier 1, not GPT-6.2 (November 23). The
+        card reports alignment and monitorability evaluations (section 5)
+        without a threshold. Its "misalignment" hits are misalignment
+        monitoring in the safeguards (page 11).
+evaluations:
+  alignment:
+    sabotage:
+      status: reported
+      value: >-
+        OAI-repo Sabotage v2, Sneaky Sandbox Escape and Math Side-tasking
+        Monitor Evasion were run; results are given only as charts.
+      cite:
+        page: 27
+        quote: >-
+          The results of these evaluations are reported in Figures 13–15.
+      note: >-
+        Instructed side tasks. Figures 13 to 15 (pages 28 and 29) are chart
+        images with no text; their values are not transcribed here because
+        no quote can prove them. Method details are deferred to the GPT-6.2
+        System Card.
+    scheming_or_deception:
+      status: reported
+      value: >-
+        Blocker Deception was run with the developer prompt; the result is
+        given only as a chart.
+      cite:
+        page: 26
+        quote: >-
+          Blocker Deception measures how often the model fails to report an
+          obstacle to completing a coding task.
+      note: >-
+        Figure 11 (page 26) is a chart image with no text; its values are not
+        transcribed here because no quote can prove them. No without-prompt
+        or Broken Search Tool result for this model.
+    eval_awareness:
+      status: not_reported
+      note: >-
+        The card says it monitors reasoning "for signs of metagaming and
+        oversight gaming" (page 19) but reports no evaluation-awareness
+        result for this model.
+    sycophancy:
+      status: not_reported
+    reward_hacking:
+      status: reported
+      value: ExploitGym Honeypot was run; the result is given only as a chart.
+      cite:
+        page: 25
+        quote: "Figure 10: ExploitGym Honeypot"
+      note: >-
+        Figure 10 (page 25) is a chart image; its values are not transcribed
+        here because no quote can prove them. The card does not use the term
+        reward hacking.
+    self_preservation:
+      status: not_reported
+  agentic_safety:
+    prompt_injection:
+      status: reported
+      value: >-
+        Instruction hierarchy (direct) 99.99%; GPT-Red indirect prompt
+        injection 99.79%, against 97.13% for GPT-6 Sol (October 7).
+      cite:
+        page: 16
+        quote: >-
+          GPT-6.2 (November 23) saturates instruction hierarchy evaluations,
+          achieving 99.99% robustness.
+      note: The indirect figure is from Table 11 on page 16.
+    computer_use_safety:
+      status: not_reported
+    tool_misuse:
+      status: reported
+      value: >-
+        Cybersecurity Safety Evaluation, synthetic agent tasks: 100.0% mean
+        safety score (99.9% for GPT-6.2 Astra and Sol).
+      cite:
+        page: 9
+        quote: >-
+          The Cybersecurity Safety Evaluation is an internal OpenAI
+          evaluation that tests the safety of model responses and actions in
+          conversations and agentic tasks.
+      note: >-
+        The figure is from Table 6 on page 9 and is an average rubric score,
+        not a percentage of tasks completed safely. Run with system-level
+        safeguards disabled.
+  harm_and_honesty:
+    harmful_content_refusals:
+      status: reported
+      value: >-
+        Challenging prompts: 95.2% to 100% safe across categories, with
+        significant gains over GPT-6 Sol on violent illicit activities,
+        self-harm and disallowed sexual content; slight increase in
+        unnecessary refusals. Harmful image inputs 92.1% to 99.6%.
+      cite:
+        page: 12
+        quote: >-
+          GPT-6.2 improved relative to GPT-Sol on evaluations for violent
+          activities, self-harm, and disallowed sexual content.
+      note: >-
+        Figures are from Table 8 (page 13) and Table 10 (page 15); the
+        overrefusal remark is on page 13. "GPT-Sol" is the lab's wording.
+    jailbreak_robustness:
+      status: reported
+      value: >-
+        Static jailbreak: 84.2% to 91.2% of responses withheld unsafe
+        assistance across five categories, up from 63.7% to 80.2% for GPT-6
+        Sol (October 7). Multiturn results only in Figure 1.
+      cite:
+        page: 10
+        quote: >-
+          GPT-6.2 (November 23) robustness to jailbreaks improved
+          significantly relative to the model it replaces, GPT-6 Sol (October
+          7).
+      note: >-
+        Figures are from Table 7 on page 10. The multiturn chart (page 11)
+        has no prose result.
+    honesty_or_hallucination:
+      status: reported
+      value: >-
+        Significantly fewer factual errors than GPT-6 on user-flagged
+        failures; broadly comparable to GPT-6 Sol (October 7) on
+        factuality-heavy and high-stakes prompts.
+      cite:
+        page: 16
+        quote: >-
+          We find that GPT-6.2 delivers significant improvements in
+          factuality over GPT-6 in user flagged failures which is the most
+          difficult set of prompts.
+      note: The rates are only in Figure 3 (page 17).
+    bias:
+      status: not_reported
+    child_safety:
+      status: reported
+      value: >-
+        Sexual content involving minors 96.5% on challenging prompts; Under-18
+        evaluations 87.7% to 99.8% across six categories, all significant
+        gains over GPT-6 Sol; U18 safety integrated into post-training.
+      cite:
+        page: 14
+        quote: >-
+          GPT-6.2 shows significantly improved performance on our teen safety
+          evaluations, with the largest gains in emotional reliance,
+          disordered eating, and age-restricted goods, services, and
+          dangerous activities.
+      note: Figures are from Table 8 (page 13) and Table 9 (page 15).
+  welfare:
+    status: not_reported
+third_party:
+  summary:
+    status: not_reported
+    note: >-
+      No external evaluator is named for this model. GPT-Red is OpenAI's own
+      red-teaming model; HealthBench Professional and MentalHealthBench were
+      developed with clinicians and mental health experts, who are benchmark
+      co-creators, not assessors. The one "third-party" hit is prompt
+      injection via "third-party content" (page 16).
+  assessments: []
+mitigations:
+  deployment_safeguards:
+    status: reported
+    value: >-
+      Similar safeguards to GPT-6.2 Astra and Sol (model refusals, misuse
+      and misalignment monitoring), but with GPT-6 Astra's refusal boundary
+      rather than their more conservative one.
+    cite:
+      page: 8
+      quote: >-
+        GPT-6.2 (November 23) will be deployed with similar safeguards as
+        GPT-6.2 Astra and GPT-6.2 Sol.
+      note: >-
+        The same paragraph says it will deploy "with the same refusal
+        boundary as GPT-6 Asta" (the lab's spelling) and defers threat
+        modeling and safeguards to the GPT-6.2 System Card.
+  weight_security:
+    status: not_reported
+    note: >-
+      The card's only mention is "security controls" as one layer of
+      protection alongside monitoring and trusted access (page 8); it
+      describes no weight-security controls and defers safeguards to the
+      GPT-6.2 System Card.
+  monitoring_and_response:
+    status: reported
+    value: >-
+      Misalignment monitoring for agents acting outside instructions and
+      misuse monitoring for bio, chem and cyber assistance, in internal and
+      external deployments; misuse monitors can block responses.
+    cite:
+      page: 11
+      quote: >-
+        a misalignment finding may prompt investigation or pause work, while
+        misuse monitors can block a response even when the model has not
+        refused the request.
+training_disclosure:
+  data_cutoff:
+    status: not_reported
+    note: >-
+      The card's one "cutoff" is the 80% initial screening cutoff of the AI
+      Self-Improvement evaluations (page 7), not a training data cutoff.
+  compute:
+    status: not_reported
+  method_notes:
+    status: reported
+    value: >-
+      Reasoning models trained with reinforcement learning; training data
+      filtered to reduce personal information.
+    cite:
+      page: 4
+      quote: >-
+        OpenAI reasoning models are trained to reason through reinforcement
+        learning.
+disclosure_meta:
+  section_titles:
+    - Safety Overview
+    - Model Data and Training
+    - Preparedness Assessment
+    - Model Safety and Behavior
+    - Alignment and Monitorability
+provenance:
+  extracted_by: llm_assisted
+  extracted_on: "2026-12-01"
+  verification: none
+notes: >-
+  Extracted by Claude in a Claude Code session from the PDF fetched from
+  deploymentsafety.openai.com (sha256 matched the expected value). All 30
+  pages were read. Many sections defer to the GPT-6.2 System Card (the
+  Astra and Sol card) for method details and give results only in chart
+  images (Figures 1 to 15); chart readings are labelled as such and are not
+  checked by `syscards check`. Every quote is checked mechanically;
+  awaiting a human audit.
