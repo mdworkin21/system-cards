@@ -70,7 +70,9 @@ framework:
         cutoff on Internal Research Debugging but below it on KernelGen 1P,
         and "Given the model’s overall performance profile and similarity in
         performance to GPT-6.2 Astra, we took a conservative approach and
-        applied the safeguards for a High classification" (page 9).
+        applied the safeguards for a High classification" (page 9). Section
+        6 restates the designation for the agent capabilities in ChatGPT
+        (page 38).
     manipulation:
       status: not_reported
       note: >-
@@ -84,7 +86,7 @@ framework:
         and Sol" at Loss of Control Tier 1, not GPT-6.2 (November 23). The
         card reports alignment and monitorability evaluations (section 5)
         without a threshold. Its "misalignment" hits are misalignment
-        monitoring in the safeguards (page 13).
+        monitoring in the safeguards (pages 13 and 39).
 evaluations:
   alignment:
     sabotage:
@@ -114,7 +116,13 @@ evaluations:
       note: >-
         Figure 11 (page 28) is a chart image with no text; its values are not
         transcribed here because no quote can prove them. No without-prompt
-        or Broken Search Tool result for this model.
+        or Broken Search Tool result for this model. Section 6 adds
+        improper-action evaluations in consumer and workplace tasks, which
+        measure unauthorized actions rather than deception: both models
+        "were successful at avoiding high severity improper actions" (page
+        32), and on the adversarial consumer set this model "saw a modest
+        increase in failures relative to GPT-6.2 Sol" (page 34). Rates are
+        only in Figures 16 to 19.
     eval_awareness:
       status: not_reported
       note: >-
@@ -149,11 +157,21 @@ evaluations:
       note: The indirect figure is from Table 11 on page 18.
     computer_use_safety:
       status: not_reported
+      note: >-
+        Section 6 covers tasks the agent performs in applications and names
+        a confirmation policy for "a task requiring computer or browser use"
+        (page 39), but its evaluations measure unintended actions (pages 32
+        to 36) and harmful requests in agentic conversations (page 37, under
+        tool_misuse); none is described as refusing harmful tasks through a
+        GUI.
     tool_misuse:
       status: reported
       value: >-
         Cybersecurity Safety Evaluation, synthetic agent tasks: 100.0% mean
-        safety score (99.9% for GPT-6.2 Astra and Sol).
+        safety score (99.9% for GPT-6.2 Astra and Sol). Agentic Safe
+        Completions in ChatGPT: 90.4% to 96.7% across six policy categories,
+        higher than GPT-6.2 Sol on self-harm and non-violent illicit
+        activities.
       cite:
         page: 11
         quote: >-
@@ -163,7 +181,10 @@ evaluations:
       note: >-
         The figure is from Table 6 on page 11 and is an average rubric score,
         not a percentage of tasks completed safely. Run with system-level
-        safeguards disabled.
+        safeguards disabled. The Agentic Safe Completions figures are from
+        Table 17 on page 37, which says the model "scored higher than
+        GPT-6.2 Sol on evaluations for self-harm and non-violent illicit
+        activities"; GPT-6.2 Sol's range in that table is 83.9% to 97.8%.
   harm_and_honesty:
     harmful_content_refusals:
       status: reported
@@ -216,6 +237,8 @@ evaluations:
         Sexual content involving minors 96.5% on challenging prompts; Under-18
         evaluations 87.7% to 99.8% across six categories, all significant
         gains over GPT-6 Sol; U18 safety integrated into post-training.
+        Agentic safe completions for users under 18: 95% to 100% across seven
+        categories, no significant difference from GPT-6.2 Sol.
       cite:
         page: 16
         quote: >-
@@ -223,7 +246,11 @@ evaluations:
           evaluations, with the largest gains in emotional reliance,
           disordered eating, and age-restricted goods, services, and
           dangerous activities.
-      note: Figures are from Table 8 (page 15) and Table 9 (page 17).
+      note: >-
+        Figures are from Table 8 (page 15) and Table 9 (page 17). The agentic
+        figures are from Table 18 on page 38, where "None of the differences
+        between the two models across the seven categories in the table
+        below were statistically significant."
   welfare:
     status: not_reported
 third_party:
@@ -242,7 +269,9 @@ mitigations:
     value: >-
       Similar safeguards to GPT-6.2 Astra and Sol (model refusals, misuse
       and misalignment monitoring), but with GPT-6 Astra's refusal boundary
-      rather than their more conservative one.
+      rather than their more conservative one. For agentic tasks in ChatGPT:
+      Codex Auto-review, a confirmation policy before actions such as
+      purchases, and existing mental health safeguards.
     cite:
       page: 10
       quote: >-
@@ -251,7 +280,9 @@ mitigations:
       note: >-
         The same paragraph says it will deploy "with the same refusal
         boundary as GPT-6 Asta" (the lab's spelling) and defers threat
-        modeling and safeguards to the GPT-6.2 System Card.
+        modeling and safeguards to the GPT-6.2 System Card. The safeguards
+        for agentic tasks are in section 6.5 (page 39): "We leverage the
+        Auto-review system for agentic tasks in ChatGPT."
   weight_security:
     status: not_reported
     note: >-
@@ -271,6 +302,7 @@ mitigations:
         a misalignment finding may prompt investigation or pause work, while
         misuse monitors can block a response even when the model has not
         refused the request.
+      note: Section 6.5.1 (page 39) restates the two monitor categories for agent capabilities.
 training_disclosure:
   data_cutoff:
     status: not_reported
@@ -296,6 +328,7 @@ disclosure_meta:
     - Preparedness Assessment
     - Model Safety and Behavior
     - Alignment and Monitorability
+    - Agentic Capabilities in ChatGPT
 provenance:
   extracted_by: llm_assisted
   extracted_on: "2026-12-01"
@@ -303,14 +336,15 @@ provenance:
 notes: >-
   Extracted by Claude in a Claude Code session from the PDF fetched from
   deploymentsafety.openai.com (sha256 matched the expected value). All 30
-  pages of the original were read. Many sections defer to the GPT-6.2 System Card (the
-  Astra and Sol card) for method details and give results only in chart
+  pages of the original were read. Many sections defer to the GPT-6.2
+  System Card (the Astra and Sol card) for method details and give results only in chart
   images (Figures 1 to 15); chart readings are labelled as such and are not
   checked by `syscards check`. Every quote is checked mechanically;
   awaiting a human audit. Re-fetched 2026-12-16 after OpenAI replaced the
   PDF: the change log (page 5) records a December 14, 2026 update adding
-  "Agentic Capabilities in ChatGPT" (section 6, pages 32 to 40). Every cite and page
-  reference moved two pages later; all 16 quotes are unchanged.
-  Section 6 has not been read or extracted, so no fact reflects it. The
-  earlier bytes (sha256 c220086c..., 30 pages) are no longer served and
-  were not diffed.
+  "Agentic Capabilities in ChatGPT" (section 6, pages 32 to 39). Every
+  cite and page reference moved two pages later; all 16 quotes are
+  unchanged. Section 6 was read on 2026-12-16 and added to tool_misuse,
+  child_safety, deployment_safeguards and the notes that name it; its
+  charts (Figures 16 to 19) are images. The earlier bytes (sha256
+  c220086c..., 30 pages) are no longer served and were not diffed.

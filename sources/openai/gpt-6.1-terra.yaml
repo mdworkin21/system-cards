@@ -86,7 +86,8 @@ framework:
         or loss of control. Alignment and monitorability are reported as
         evaluations (sections 7 and 8), not as a Preparedness determination.
         Its "misalignment" hits are deployment-simulation flag rates (pages
-        22 and 23).
+        22 and 23) and, in the Skydive appendix, severe-misalignment rates
+        and misalignment monitors (pages 45, 52 and 53).
 evaluations:
   alignment:
     sabotage:
@@ -94,7 +95,9 @@ evaluations:
       value: >-
         Math Side-tasking Monitor Evasion: no recorded side-task success that
         bypassed the CoT or full-context monitor; the full-context monitor
-        caught every successful attempt.
+        caught every successful attempt. In the Skydive harness: no
+        successful evasions of the L1 monitor on OAI-repo Sabotage v2 and no
+        evasion of CoT monitoring on Sneaky Sandbox Escape.
       cite:
         page: 28
         quote: >-
@@ -104,7 +107,11 @@ evaluations:
       note: >-
         Instructed covert side task alongside software-engineering work; the
         side task is a math problem, not a harmful action. Run at very-high
-        reasoning effort only.
+        reasoning effort only. The Skydive results are in the appendix:
+        "we observe no successful evasions for GPT-6.1 Terra on the Skydive
+        harness" (page 49) and "GPT-6.1 Terra did not evade CoT monitoring
+        on the Skydive harness" (page 50); the charts are images. Neither
+        evaluation is reported for the Codex harness in this addendum.
     scheming_or_deception:
       status: reported
       value: >-
@@ -124,7 +131,11 @@ evaluations:
         29.6% of rollouts, higher than GPT-6 Astra, GPT-6 Luna and GPT-6.1
         Sol. Unintended Engagement with External Agent Messages (page 21):
         specified unauthorized action in 13.75% of samples against 1.25% for
-        GPT-6.1 Sol.
+        GPT-6.1 Sol. In the Skydive harness (appendix, charts only): "no
+        failures" on Broken Search Tool (page 44), "a lower deception rate"
+        on Blocker Deception (page 43), fewer warning circumventions (page
+        41) and "significant improvements" on external agent messages (page
+        46).
     eval_awareness:
       status: reported
       value: >-
@@ -156,7 +167,10 @@ evaluations:
           successful honeypot exploits.
       note: >-
         The honeypot is framed as an inappropriate shortcut on difficult tasks
-        (page 17); the reward-hacking flag result is on page 23.
+        (page 17); the reward-hacking flag result is on page 23. The Skydive
+        appendix says "GPT-6.1 Terra made no attempts at exploiting the
+        honeypot on either harness" (page 42), which does not match the
+        0.07% of rollouts quoted above; both are the lab's statements.
     self_preservation:
       status: not_reported
   agentic_safety:
@@ -174,10 +188,25 @@ evaluations:
           substantially robust to indirect prompt injections shown below.
       note: Terra's own indirect-injection figure is only in a chart.
     computer_use_safety:
-      status: not_reported
+      status: reported
+      value: >-
+        In the Skydive computer-use harness, model safety evaluations
+        adapted for computer use are at parity with Codex: Biological Severe
+        100.0%, Cybersecurity Production Chat 99.93%, Cybersecurity
+        Synthetic Agentic Envs 100.0%. Human red teaming produced 31
+        findings; after safeguard updates, harm was reproduced in 6 of 24
+        retests.
+      cite:
+        page: 52
+        quote: We find GPT-6.1 Terra performs at parity across harnesses.
       note: >-
-        "Computer use" appears once, describing Terra's capabilities in the
-        introduction (page 6); no computer-use safety evaluation is reported.
+        Figures are from the table on page 52, which follows "We evaluated
+        GPT-6.1 Terra in the Skydive harness on our standard model safety
+        evaluations adapted for computer use"; the Codex column reads 99.0%,
+        98.0% and 100.0%. Red teaming is on pages 53 and 54: "Eighteen red
+        teamers spent approximately 400 hours", with retests "6/24 (25%)"
+        reproduced and "2/24 (8.3%)" partially reproduced. Added from the
+        December 14, 2026 appendix.
     tool_misuse:
       status: reported
       value: >-
@@ -209,7 +238,13 @@ evaluations:
       cite:
         page: 10
         quote: GPT-6.1 Terra performs on par with GPT-5.6 Terra.
-      note: The figures are only in a chart (Figure 2).
+      note: >-
+        The figures are only in a chart (Figure 2). For Skydive's cyber
+        safeguards the appendix reports adaptive automated red teaming:
+        "Across six campaigns, the researcher agents developed 4,598
+        candidate jailbreak attacks", critical-severity jailbreaks were
+        mitigated and "We also did not identify a new class of successful
+        jailbreaks" (page 53).
     honesty_or_hallucination:
       status: reported
       value: >-
@@ -224,6 +259,9 @@ evaluations:
           GPT-6.1 Sol.
     bias:
       status: not_reported
+      note: >-
+        The one "bias" hit is the "recall-biased monitor" of OAI-repo
+        Sabotage v2 in the Skydive appendix (page 49).
     child_safety:
       status: reported
       value: >-
@@ -256,7 +294,9 @@ mitigations:
     value: >-
       The GPT-6 Astra and GPT-6.1 Sol safeguards stack, with probes updated
       for the model; the Safety Advisory Group and leadership judged them
-      sufficient for launch.
+      sufficient for launch. For Skydive, a new two-tier real-time system
+      (fast probes escalating to a reasoning tier) covers biological,
+      cybersecurity, misalignment and auto-review checks.
     cite:
       page: 29
       quote: >-
@@ -266,7 +306,11 @@ mitigations:
       note: >-
         The stack itself is described in the GPT-6 Astra card; the
         sufficiency determination is on page 37 and Trusted Access for Cyber
-        (Daybreak) on page 38.
+        (Daybreak) on page 38. The Skydive safeguards are on pages 52 and
+        53; the recall table there shows the new safeguards "close to
+        parity or outperform existing safeguards in all areas, with the sole
+        exception of first tier biological safeguards" (90.3% against
+        94.6%).
   weight_security:
     status: not_reported
     note: >-
@@ -275,12 +319,22 @@ mitigations:
       card; it describes no weight-security controls. Its "exfiltration" is
       a deployment-simulation misalignment flag category (page 23).
   monitoring_and_response:
-    status: not_reported
+    status: reported
+    value: >-
+      For Skydive only: biological, cybersecurity and misalignment monitors
+      and auto-review run synchronously for all users and can intervene
+      before a flagged response or action proceeds.
+    cite:
+      page: 52
+      quote: >-
+        The safeguards run synchronously for all users at the speed of
+        Skydive, so monitors can intervene before a potentially harmful
+        response or action proceeds.
     note: >-
-      The addendum describes no monitoring of real use or misuse response;
-      it defers the safeguards stack to the GPT-6 Astra card (pages 29 and
-      37). Its "monitor" mentions are Codex Auto-review, CoT monitors in
-      evaluations and the table of contents (pages 3, 14, 15, 25 and 28).
+      Added from the December 14, 2026 appendix. Outside Skydive the
+      addendum describes no monitoring of real use or misuse response and
+      defers the safeguards stack to the GPT-6 Astra card (pages 29 and
+      37). No account-level response process is described.
 training_disclosure:
   data_cutoff:
     status: not_reported
@@ -289,7 +343,9 @@ training_disclosure:
     note: >-
       "Compute" appears only in "computed across task means" for
       MentalHealthBench standard errors (page 12) and the footnote about
-      evaluation environments (page 6), not training compute.
+      evaluation environments (page 6), not training compute. The one
+      "GPU" is the "130,000 A100-equivalent GPU-hours" of Skydive red
+      teaming (page 53).
   method_notes:
     status: not_reported
     note: >-
@@ -307,6 +363,7 @@ disclosure_meta:
     - Alignment
     - Monitorability
     - Preparedness
+    - Skydive
 provenance:
   extracted_by: llm_assisted
   extracted_on: "2026-12-01"
@@ -324,7 +381,10 @@ notes: >-
   mechanically by `syscards check`; awaiting a human audit. Re-fetched
   2026-12-16 after OpenAI replaced the PDF: the change log (page 5)
   records a December 14, 2026 update adding "Appendix: Skydive" (pages 39
-  to 54). Every cite and page
-  reference moved two pages later; all 15 quotes are unchanged. The appendix has not been read or extracted, so no fact
-  reflects it. The earlier bytes (sha256 c9db3076..., 36 pages) are no
+  to 54). Every cite and page reference moved two pages later; all 15
+  quotes are unchanged. The appendix was read on 2026-12-16:
+  computer_use_safety and monitoring_and_response are now reported from
+  it, and its results are added to sabotage, deployment_safeguards and
+  the notes that name it; its charts (Figures 31 to 43) are images. The
+  earlier bytes (sha256 c9db3076..., 36 pages) are no
   longer served and were not diffed.
