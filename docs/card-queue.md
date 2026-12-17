@@ -20,9 +20,9 @@ not fetched), `listed` (on the lab's index, document not located).
 | 3 | Gemini 4 Argon Model Card; Gemini 4 Argon Safety & Security Report | Google DeepMind | 2026-10 (as printed) | extracted | Two records: `google-deepmind/gemini-4-argon/2026-10` (model card) and `google-deepmind/gemini-4-argon-safety-report/2026-10` (`kind: risk_report`; storage.googleapis.com/deepmind-media/gemini/gemini_4_safety_report.pdf, 217 pp, `8124f190…`) |
 | 4 | Claude Sonnet 5.5 System Card | Anthropic | 2026-09-28 | extracted | `anthropic/claude-sonnet-5.5/2026-09`; assets.claude.com/870c8f525702625d2c62fc6dd04c857e3250bec1.pdf (the landing page redirects there), 148 pp, sha256 `89cfd6a6…` |
 | 5 | Claude Haiku 5.5 System Card | Anthropic | 2026-10-07 | cached | 144 pp, sha256 `d5dbaab6…` |
-| 6 | Addendum to GPT-6 Astra: GPT-6.1 Sol; GPT-6.1 Terra | OpenAI | 2026-09-29; 2026-10-26 | extracted | `openai/gpt-6.1-sol/2026-09` (48 pp, `1ae4ad6f…`) and `openai/gpt-6.1-terra/2026-10` (36 pp, `c9db3076…`; the PDF prints no date, so the date is the landing page's) |
+| 6 | Addendum to GPT-6 Astra: GPT-6.1 Sol; GPT-6.1 Terra | OpenAI | 2026-09-29; 2026-10-26 | extracted | `openai/gpt-6.1-sol/2026-09` (48 pp, `1ae4ad6f…`) and `openai/gpt-6.1-terra/2026-10` (revised 2026-12-14, 54 pp, `86e05a0c…`; the PDF prints no date, so the date is the landing page's) |
 | 7 | GPT-6.2 Astra and Sol System Card | OpenAI | 2026-11-17 (revised 11-22) | extracted | `openai/gpt-6.2-astra-sol/2026-11` |
-| 8 | GPT-6.2 in ChatGPT System Card | OpenAI | 2026-11-23 | extracted | `openai/gpt-6.2-chatgpt/2026-11`; covers "GPT-6.2 (November 23)", the ChatGPT model, with its own Preparedness determinations; 30 pp, `c220086c…` |
+| 8 | GPT-6.2 in ChatGPT System Card | OpenAI | 2026-11-23 | extracted | `openai/gpt-6.2-chatgpt/2026-11`; covers "GPT-6.2 (November 23)", the ChatGPT model, with its own Preparedness determinations; revised 2026-12-14, 40 pp, `013de268…` |
 | 9 | Addendum to GPT-6 Luna System Card: October 29, 2026 Update | OpenAI | 2026-10-29 | cached | `kind: addendum`; deploymentsafety.openai.com/gpt-6-luna-october-28-2026-addendum/gpt-6-luna-october-28-2026-addendum.pdf, 16 pp, sha256 `766262a7…`. GPT-6 Luna's base card is Appendix A of the GPT-6 Astra card. The URL slug says October 28; the cover says October 29 |
 
 ## 2. Specialized models (optional)
